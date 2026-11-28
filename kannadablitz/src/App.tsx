@@ -11,6 +11,7 @@ import { Journey, LevelScreen, SublevelIntro } from "./screens/Learn";
 import { SessionScreen } from "./screens/Session";
 import { PracticeHub, FlashcardDeck, RevisionCentre } from "./screens/Practice";
 import { FastMatch } from "./screens/FastMatch";
+import { MascotHub } from "./screens/MascotHub";
 import { Discover, DailyWordScreen, HeritageStoryScreen } from "./screens/Discover";
 import { Passport, Achievements, Certificate } from "./screens/Passport";
 import { Stats } from "./screens/Stats";
@@ -21,6 +22,7 @@ const NAV: { tab: Tab; label: string; icon: string; route: Route }[] = [
   { tab: "home", label: "Home", icon: "home", route: { name: "home" } },
   { tab: "learn", label: "Learn", icon: "compass", route: { name: "learn" } },
   { tab: "practice", label: "Practice", icon: "bolt", route: { name: "practice" } },
+  { tab: "mascot", label: "Talk", icon: "chat", route: { name: "mascot" } },
   { tab: "discover", label: "Discover", icon: "book", route: { name: "discover" } },
   { tab: "passport", label: "Passport", icon: "passport", route: { name: "passport" } },
 ];
@@ -36,6 +38,7 @@ function Screen({ route }: { route: Route }) {
     case "flashcards": return <FlashcardDeck />;
     case "fastmatch": return <FastMatch />;
     case "revision": return <RevisionCentre />;
+    case "mascot": return <MascotHub />;
     case "discover": return <Discover />;
     case "heritage": return <HeritageStoryScreen id={route.id} />;
     case "daily": return <DailyWordScreen />;
@@ -60,6 +63,7 @@ function screenName(route: Route): string {
     case "flashcards": return "FlashcardDeck";
     case "fastmatch": return "FastMatch";
     case "revision": return "RevisionCentre";
+    case "mascot": return "MascotHub";
     case "discover": return "Discover";
     case "heritage": return `HeritageStory (${route.id})`;
     case "daily": return "DailyWordScreen";

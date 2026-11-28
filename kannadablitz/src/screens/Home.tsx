@@ -6,21 +6,11 @@ import { hashString } from "../engine/rng";
 import { useEngine } from "../engine/store";
 import { Icon } from "../ui/Icon";
 import { Bar, DebugLabel, Native, Postcard, Ring, Stamp, useMeaningMode } from "../ui/kit";
-import { MascotGreetingCard } from "../ui/Mascot";
 import { DailyWordCard } from "./DailyWord";
 
 function greeting(): string {
   const h = new Date().getHours();
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-}
-
-function mascotContext(today: number, goal: number, streak: number) {
-  if (today >= goal) return "goal_done" as const;
-  const h = new Date().getHours();
-  if (h < 12) return "morning" as const;
-  if (h < 17) return "afternoon" as const;
-  if (streak >= 3 && h >= 17 && h < 19) return "streak" as const;
-  return "evening" as const;
 }
 
 export function WeekChart({ compact = false }: { compact?: boolean }) {
@@ -74,8 +64,6 @@ export function Home() {
           {today >= goal ? "Today's goal is done. Anything more is a bonus." : streak > 0 ? `Keep your ${streak}-day streak alive with one short lesson.` : "One short lesson today starts a streak."}
         </p>
       </header>
-
-      <MascotGreetingCard context={mascotContext(today, goal, streak)} learnerName={state.learner.name} />
 
       <div className="grid two">
         <section className="card ink stack" aria-label="Continue learning">

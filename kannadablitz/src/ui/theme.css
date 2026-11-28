@@ -214,9 +214,9 @@ span.native[data-say] { display: inline-flex; flex-direction: column; align-item
 
 /* Floating Liquid Glass Pill Tab Bar */
 .bottom-nav {
-  position: fixed; left: 14px; right: 14px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  max-width: 440px; margin: 0 auto; z-index: 40;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+  position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  max-width: 480px; margin: 0 auto; z-index: 40;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
   padding: 6px; border-radius: 999px;
   background: rgba(255, 253, 248, 0.78); background-image: var(--glass-specular);
   backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy);
@@ -1396,6 +1396,56 @@ html.debug-ui :has(> .debug-tag.screen) {
   position: absolute; top: -4px; right: -4px; width: 20px; height: 20px; border-radius: 50%;
   background: var(--ink); color: #FFFFFF; font-family: var(--font-ui); font-style: normal;
   font-size: 11px; font-weight: 800; display: grid; place-items: center;
+}
+
+/* ───────────────── 3D Playable Mascot & Scenario Chat Tab ───────────────── */
+.mascot-hub { max-width: 720px; width: 100%; margin: 0 auto; }
+.mascot-stage-card { padding: 16px 18px; }
+.mascot-3d-wrap {
+  position: relative; width: 100%; height: 248px; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(180deg, #EBF4F8 0%, #FAFDFE 100%);
+  border: 1.5px solid var(--line);
+}
+.mascot-3d-stage {
+  width: 100%; height: 100%; cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+.mascot-3d-stage:active { cursor: grabbing; }
+.mascot-3d-fallback {
+  width: 100%; height: 100%; display: grid; place-items: center; cursor: pointer;
+}
+.mascot-3d-hint {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  font-size: 11px; font-weight: 700; color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(8px);
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
+  pointer-events: none; white-space: nowrap;
+}
+.scenario-card { padding: 18px; }
+.chat-bubble {
+  padding: 14px 16px; border-radius: 18px; max-width: 90%;
+  border: 1.5px solid var(--line); animation: rise 0.2s var(--ease) both;
+}
+.chat-bubble.mascot {
+  align-self: flex-start; background: var(--card); border-bottom-left-radius: 6px;
+}
+.chat-bubble.learner {
+  align-self: flex-end; background: var(--saffron-soft); border-color: var(--line-strong);
+  border-bottom-right-radius: 6px;
+}
+.chat-meaning {
+  font-size: 13px; font-weight: 600; color: var(--ink-soft);
+  margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line);
+}
+.chat-option {
+  padding: 12px 14px; border-radius: 16px;
+  background: var(--paper); border: 1.5px solid var(--line-strong);
+  align-items: center; transition: border-color 0.14s, transform 0.14s var(--spring);
+}
+.chat-option:hover { border-color: var(--terracotta); transform: translateY(-1px); }
+.chat-option-main {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  border: none; background: transparent; padding: 0; text-align: left; flex: 1; min-width: 0; cursor: pointer;
 }
 .mascot-chat-pill {
   background: var(--saffron-soft); border-color: var(--ink); color: var(--ink); font-weight: 800;

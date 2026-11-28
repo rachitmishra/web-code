@@ -10,6 +10,7 @@ export type Route =
   | { name: "flashcards" }
   | { name: "fastmatch" }
   | { name: "revision" }
+  | { name: "mascot" }
   | { name: "discover" }
   | { name: "heritage"; id: string }
   | { name: "daily" }
@@ -34,6 +35,7 @@ export function parse(hash: string): Route {
       if (b === "fast") return { name: "fastmatch" };
       if (b === "revision") return { name: "revision" };
       return { name: "practice" };
+    case "mascot": return { name: "mascot" };
     case "discover":
       if (b === "daily") return { name: "daily" };
       if (b === "heritage" && parts[2]) return { name: "heritage", id: parts[2] };
@@ -58,6 +60,7 @@ export function href(r: Route): string {
     case "flashcards": return "#/practice/flashcards";
     case "fastmatch": return "#/practice/fast";
     case "revision": return "#/practice/revision";
+    case "mascot": return "#/mascot";
     case "discover": return "#/discover";
     case "heritage": return `#/discover/heritage/${encodeURIComponent(r.id)}`;
     case "daily": return "#/discover/daily";
@@ -88,12 +91,13 @@ export function useRoute(): Route {
   return route;
 }
 
-export type Tab = "home" | "learn" | "practice" | "discover" | "passport";
+export type Tab = "home" | "learn" | "practice" | "mascot" | "discover" | "passport";
 export function tabOf(r: Route): Tab | null {
   switch (r.name) {
     case "home": case "stats": case "settings": case "content": case "lives": return "home";
     case "learn": case "level": case "sublevel": return "learn";
     case "practice": case "flashcards": case "fastmatch": case "revision": return "practice";
+    case "mascot": return "mascot";
     case "discover": case "heritage": case "daily": return "discover";
     case "passport": case "achievements": case "certificate": return "passport";
     default: return null;

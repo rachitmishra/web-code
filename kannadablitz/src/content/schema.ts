@@ -196,6 +196,37 @@ export interface MascotLine {
   meaning: string;
 }
 
+export interface MascotScenarioOption {
+  script: string;
+  roman: string;
+  meaning: string;
+}
+
+export interface MascotScenarioStep {
+  mood: MascotMood;
+  script: string;
+  roman: string;
+  meaning: string;
+  options: MascotScenarioOption[];
+}
+
+export interface MascotScenario {
+  id: string;
+  title: string;
+  titleScript: string;
+  titleRoman: string;
+  subtitle: string;
+  roleLabel: string;
+  prop: "auto" | "courier";
+  steps: MascotScenarioStep[];
+  closing: {
+    mood: MascotMood;
+    script: string;
+    roman: string;
+    meaning: string;
+  };
+}
+
 export interface MascotSpec {
   name: string;
   nameScript: string;
@@ -205,6 +236,8 @@ export interface MascotSpec {
   lines: MascotLine[];
   /** Sample conversation starters shown in the upcoming Live Chat preview */
   chatStarters: { script: string; roman: string; meaning: string }[];
+  /** Interactive roleplay scenarios for the playable 3D mascot tab */
+  scenarios?: MascotScenario[];
 }
 
 export interface LanguagePack {
