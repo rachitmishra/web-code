@@ -9,7 +9,7 @@ import { useEngine } from "../engine/store";
 import type { Exercise, ExercisePlan } from "../engine/types";
 import { ExerciseView, type AnswerInfo } from "../exercises";
 import { Icon } from "../ui/Icon";
-import { Bar, DebugLabel, Hearts, Modal, Native, Stars } from "../ui/kit";
+import { Bar, DebugLabel, Hearts, Modal, Native, SpeakButton, Stars } from "../ui/kit";
 import { MascotAvatar, pickMascotLine } from "../ui/Mascot";
 
 const PRAISE = ["Nicely done", "Exactly right", "Lovely", "Spot on", "You've got it", "Well read"];
@@ -211,57 +211,71 @@ export function SessionScreen({ id }: { id: string }) {
           <div key={`${ex.key}.${idx}`} className={`feedback ${answer.correct ? "ok" : answer.selfGraded ? "neutral" : "bad"}`} role="status" aria-live="polite">
             <DebugLabel name="FeedbackSheet" />
             <div className="feedback-head">
-              {pack.mascot ? (
-                <MascotAvatar
-                  mood={answer.correct ? "excited" : answer.selfGraded ? "thinking" : "encouraging"}
-                  size={46}
-                />
-              ) : (
-                <span className="feedback-badge" aria-hidden="true">
-                  <Icon name={answer.correct ? "check" : answer.selfGraded ? "repeat" : "x"} />
+              <div className="feedback-head-left">
+                {pack.mascot ? (
+                  <MascotAvatar
+                    mood={answer.correct ? "excited" : answer.selfGraded ? "thinking" : "encouraging"}
+                    size={44}
+                  />
+                ) : (
+                  <span className="feedback-badge" aria-hidden="true">
+                    <Icon name={answer.correct ? "check" : answer.selfGraded ? "repeat" : "x"} />
+                  </span>
+                )}
+                <div className="feedback-title">
+                  <h3>
+                    {answer.correct ? PRAISE[idx % PRAISE.length]
+                      : answer.selfGraded ? "We'll bring this back soon"
+                      : ex.type === "letter_trace" ? "Keep practising that shape"
+                      : answer.mistakes ? `Done · ${answer.mistakes} mix-up${answer.mistakes > 1 ? "s" : ""}`
+                      : "Not quite"}
+                  </h3>
+                  {pack.mascot && (() => {
+                    const ml = pickMascotLine(pack.mascot.lines, answer.correct ? "correct" : "wrong", idx);
+                    if (!ml) return null;
+                    return (
+                      <span className="feedback-mascot-line">
+                        <Native size={14} say={false}>{ml.script}</Native>
+                        <span className="feedback-mascot-meaning">{ml.meaning}</span>
+                      </span>
+                    );
+                  })()}
+                </div>
+              </div>
+
+              {answer.correct && !ex.teaching && (
+                <span className="feedback-pill ok">
+                  <Icon name="spark" /> +10 XP
                 </span>
               )}
-              <div className="feedback-title">
-                <h3>
-                  {answer.correct ? PRAISE[idx % PRAISE.length]
-                    : answer.selfGraded ? "We'll bring this back soon"
-                    : ex.type === "letter_trace" ? "Keep practising that shape"
-                    : answer.mistakes ? `Done · ${answer.mistakes} mix-up${answer.mistakes > 1 ? "s" : ""}`
-                    : "Not quite"}
-                </h3>
-                {pack.mascot && (() => {
-                  const ml = pickMascotLine(pack.mascot.lines, answer.correct ? "correct" : "wrong", idx);
-                  if (!ml) return null;
-                  return (
-                    <span className="feedback-mascot-line">
-                      <Native size={14} say={false}>{ml.script}</Native>
-                      <span className="muted">· {ml.meaning}</span>
-                    </span>
-                  );
-                })()}
-                {answer.correct && !ex.teaching && (
-                  <span className="feedback-meta">+10 XP</span>
-                )}
-                {!answer.correct && !answer.selfGraded && !practiceMode && state.settings.livesEnabled && !ex.teaching && (
-                  <span className="feedback-meta"><Icon name="heart" filled /> -1 life · Will retry later</span>
-                )}
-              </div>
+              {!answer.correct && !answer.selfGraded && !practiceMode && state.settings.livesEnabled && !ex.teaching && (
+                <span className="feedback-pill bad">
+                  <Icon name="heart" filled /> -1 life
+                </span>
+              )}
             </div>
 
             {!answer.correct && correctLabel && (
               <div className="feedback-answer">
-                <span className="eyebrow">Correct answer</span>
-                <div className="feedback-answer-row">
-                  {correctLabel.native && <Native as="span" size={22}>{correctLabel.native}</Native>}
-                  <div className="detail">
-                    {correctLabel.text} {correctLabel.roman && <span className="roman">· {correctLabel.roman}</span>}
+                <div className="feedback-answer-main">
+                  <span className="eyebrow">Correct answer</span>
+                  <div className="feedback-answer-row">
+                    {correctLabel.native && <Native as="span" size={21}>{correctLabel.native}</Native>}
+                    <div className="detail">
+                      {correctLabel.text} {correctLabel.roman && <span className="roman">· {correctLabel.roman}</span>}
+                    </div>
                   </div>
                 </div>
+                {correctLabel.native && <SpeakButton text={correctLabel.native} roman={correctLabel.roman} />}
               </div>
             )}
 
-            {answer.correct && (ex.type === "sentence_build" || ex.type === "sentence_fill") && ex.sentence?.note && <div className="feedback-note">{ex.sentence.note}</div>}
-            {!answer.correct && ex.sentence?.note && <div className="feedback-note">{ex.sentence.note}</div>}
+            {answer.correct && (ex.type === "sentence_build" || ex.type === "sentence_fill") && ex.sentence?.note && (
+              <div className="feedback-note"><Icon name="info" /> <span>{ex.sentence.note}</span></div>
+            )}
+            {!answer.correct && ex.sentence?.note && (
+              <div className="feedback-note"><Icon name="info" /> <span>{ex.sentence.note}</span></div>
+            )}
 
             <button type="button" className={`btn lg block ${answer.correct ? "leaf" : "ink"}`} onClick={advance} autoFocus>
               Continue <Icon name="arrowRight" />
