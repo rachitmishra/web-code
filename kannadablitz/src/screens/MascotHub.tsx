@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { MascotMood, MascotScenario, MascotScenarioOption } from "../content/schema";
+import { trackEvent } from "../engine/analytics";
 import { speak } from "../engine/speech";
 import { useEngine } from "../engine/store";
 import { Icon } from "../ui/Icon";
@@ -120,6 +121,7 @@ export function MascotHub() {
       setCompleted(true);
       triggerSpeak(end.script, end.roman);
       answer({ correct: true, skill: "comprehension", practice: true, xp: 20 });
+      trackEvent("scenario_complete", { scenario_id: activeScenario.id });
     }
   };
 

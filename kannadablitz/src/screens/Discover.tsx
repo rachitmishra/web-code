@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { go } from "../app/router";
 import type { HeritageCategory, HeritageEntry, NewsFeedSpec, PhraseSituation } from "../content/schema";
+import { trackEvent } from "../engine/analytics";
 import { fetchRssFeed, findVocabInText, formatRelativeTime, loadCustomFeeds, translateToEnglish, type MatchedVocab, type NewsItem } from "../engine/news";
 import { useEngine } from "../engine/store";
 import { Icon } from "../ui/Icon";
@@ -222,6 +223,10 @@ export function HeritageStoryScreen({ id }: { id: string }) {
 
   const [openParas, setOpenParas] = useState<Set<number>>(new Set());
   const [showAllMeanings, setShowAllMeanings] = useState(false);
+
+  useEffect(() => {
+    if (item) trackEvent("heritage_open", { category: item.category });
+  }, [item]);
 
   const learnedIds = useMemo(
     () => new Set(Object.entries(progress.words).filter(([, c]) => c.correct + c.wrong > 0).map(([k]) => k)),

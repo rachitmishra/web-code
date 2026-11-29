@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { go, tabOf, useRoute, type Route, type Tab } from "./app/router";
+import { setAnalyticsEnabled, trackEvent } from "./engine/analytics";
 import { liveStreak } from "./engine/progress";
 import { useEngine } from "./engine/store";
 import { Icon } from "./ui/Icon";
@@ -95,6 +96,16 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = state.settings.theme ?? "glass";
   }, [state.settings.theme]);
+
+  useEffect(() => {
+    setAnalyticsEnabled(state.settings.analytics ?? true);
+  }, [state.settings.analytics]);
+
+  useEffect(() => {
+    if (state.learner.onboarded) {
+      trackEvent("screen_view", { screen: route.name });
+    }
+  }, [route.name, state.learner.onboarded]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

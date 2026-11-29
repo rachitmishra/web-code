@@ -3,6 +3,7 @@ import { go } from "../app/router";
 import type { NewsFeedSpec, Topic } from "../content/schema";
 import { exportPack, isBuiltin } from "../content/registry";
 import { validatePack, type ValidationReport } from "../content/validate";
+import { APP_VERSION, BUILD_ID, submitFeedback, trackEvent, type FeedbackCategory } from "../engine/analytics";
 import { TOPIC_LABEL } from "../engine/curriculum";
 import { artPrompt } from "../engine/illustration";
 import { loadCustomFeeds, saveCustomFeeds } from "../engine/news";
@@ -35,8 +36,31 @@ export function Settings() {
   const [customFeeds, setCustomFeeds] = useState<NewsFeedSpec[]>(() => loadCustomFeeds(pack.config.id));
   const [newFeedName, setNewFeedName] = useState("");
   const [newFeedUrl, setNewFeedUrl] = useState("");
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [fbCategory, setFbCategory] = useState<FeedbackCategory>("feature");
+  const [fbMessage, setFbMessage] = useState("");
+  const [fbSending, setFbSending] = useState(false);
+  const [fbStatus, setFbStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const set = (patch: Partial<typeof state.settings>) => update((s) => ({ ...s, settings: { ...s.settings, ...patch } }));
+
+  const handleSendFeedback = async () => {
+    setFbSending(true);
+    setFbStatus(null);
+    const res = await submitFeedback({
+      category: fbCategory,
+      message: fbMessage,
+      theme: state.settings.theme ?? "glass",
+      packId: pack.config.id,
+    });
+    setFbSending(false);
+    if (res.ok) {
+      setFbMessage("");
+      setFbStatus({ ok: true, text: "Thanks! Your anonymous feedback was sent." });
+    } else {
+      setFbStatus({ ok: false, text: res.error ?? "Could not send feedback." });
+    }
+  };
 
   const addCustomFeed = () => {
     const url = newFeedUrl.trim();
@@ -211,7 +235,7 @@ export function Settings() {
               type="button"
               className={`chip ${(state.settings.theme ?? "glass") === "glass" ? "active" : ""}`}
               aria-pressed={(state.settings.theme ?? "glass") === "glass"}
-              onClick={() => set({ theme: "glass" })}
+              onClick={() => { set({ theme: "glass" }); trackEvent("theme_change", { theme: "glass" }); }}
             >
               Sandalwood Glass
             </button>
@@ -219,7 +243,7 @@ export function Settings() {
               type="button"
               className={`chip ${state.settings.theme === "studio" ? "active" : ""}`}
               aria-pressed={state.settings.theme === "studio"}
-              onClick={() => set({ theme: "studio" })}
+              onClick={() => { set({ theme: "studio" }); trackEvent("theme_change", { theme: "studio" }); }}
             >
               Kala Studio
             </button>
@@ -227,7 +251,7 @@ export function Settings() {
               type="button"
               className={`chip ${state.settings.theme === "canvas" ? "active" : ""}`}
               aria-pressed={state.settings.theme === "canvas"}
-              onClick={() => set({ theme: "canvas" })}
+              onClick={() => { set({ theme: "canvas" }); trackEvent("theme_change", { theme: "canvas" }); }}
             >
               Canvas
             </button>
@@ -341,11 +365,97 @@ export function Settings() {
         {report && <ReportView r={report} onUse={report.id ? () => selectPack(report.id!) : undefined} />}
       </section>
 
+      <section className="card stack" style={{ gap: 10 }}>
+        <h3>Feedback &amp; Privacy</h3>
+        <div className="setting-row">
+          <div>
+            <strong>Anonymous usage analytics</strong>
+            <p className="muted" style={{ fontSize: 13 }}>Helps improve lessons &amp; features. Never collects names, emails, or personal info.</p>
+          </div>
+          <Toggle
+            on={state.settings.analytics ?? true}
+            label="Anonymous usage analytics"
+            onClick={() => set({ analytics: !(state.settings.analytics ?? true) })}
+          />
+        </div>
+        <div className="setting-row">
+          <div>
+            <strong>Send feedback</strong>
+            <p className="muted" style={{ fontSize: 13 }}>Report a bug, suggest a Kannada word, or share an idea — completely anonymous.</p>
+          </div>
+          <button
+            type="button"
+            className="btn sm"
+            onClick={() => { setFbStatus(null); setFeedbackOpen(true); }}
+          >
+            <Icon name="chat" /> Give feedback
+          </button>
+        </div>
+      </section>
+
       <section className="card stack">
         <h3>Data</h3>
         <p className="muted" style={{ fontSize: 13 }}>Progress is saved in this browser only.</p>
         <button type="button" className="btn" style={{ alignSelf: "flex-start", borderColor: "var(--danger)", color: "var(--danger)" }} onClick={() => setConfirmReset(true)}><Icon name="trash" /> Reset all progress</button>
       </section>
+
+      <footer className="row between wrap muted" style={{ fontSize: 12, fontWeight: 700, padding: "4px 4px 12px" }}>
+        <span>{pack.config.brand ?? pack.config.name} · Version {APP_VERSION}</span>
+        <span>Build {BUILD_ID} · {pack.config.name} Pack v{pack.config.version}</span>
+      </footer>
+
+      {feedbackOpen && (
+        <Modal sheet label="Send feedback" onClose={() => setFeedbackOpen(false)}>
+          <div className="stack" style={{ gap: 12 }}>
+            <div>
+              <span className="eyebrow">Anonymous feedback</span>
+              <h2 style={{ marginTop: 2 }}>Help improve {pack.config.brand ?? pack.config.name}</h2>
+            </div>
+            <div className="row wrap" style={{ gap: 6 }}>
+              {(["bug", "feature", "content", "other"] as const).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`chip ${fbCategory === cat ? "active" : ""}`}
+                  aria-pressed={fbCategory === cat}
+                  onClick={() => setFbCategory(cat)}
+                >
+                  {cat === "bug" ? "Bug" : cat === "feature" ? "Feature idea" : cat === "content" ? "Kannada content" : "Other"}
+                </button>
+              ))}
+            </div>
+            <textarea
+              className="textarea"
+              rows={4}
+              maxLength={500}
+              placeholder="Tell us what worked well or what we can make better…"
+              value={fbMessage}
+              onChange={(e) => setFbMessage(e.target.value)}
+              aria-label="Feedback message"
+            />
+            <p className="muted" style={{ fontSize: 12, margin: 0 }}>
+              No personal info is attached — only your message, category, and app build ({APP_VERSION} · {BUILD_ID}).
+            </p>
+            {fbStatus && (
+              <p role="status" style={{ fontSize: 13, fontWeight: 700, margin: 0, color: fbStatus.ok ? "var(--leaf)" : "var(--danger)" }}>
+                {fbStatus.text}
+              </p>
+            )}
+            <div className="row" style={{ gap: 8 }}>
+              <button type="button" className="btn" onClick={() => setFeedbackOpen(false)}>Close</button>
+              <button
+                type="button"
+                className="btn primary"
+                style={{ flex: 1 }}
+                disabled={fbSending || !fbMessage.trim()}
+                onClick={() => void handleSendFeedback()}
+              >
+                {fbSending ? "Sending…" : "Send feedback"}
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
 
       {confirmReset && (
         <Modal label="Reset progress" onClose={() => setConfirmReset(false)}>

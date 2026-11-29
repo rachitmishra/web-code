@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { go } from "../app/router";
+import { trackEvent } from "../engine/analytics";
 import { comboTracePlans, materializeAll, revisionPlans, sentencePracticePlans, wordQuizPlans, wordSwipePlans } from "../engine/exercises";
 import { dueWords, findSublevel, starsFor, sublevelState, weakWords } from "../engine/progress";
 import { seeded, shuffle } from "../engine/rng";
@@ -176,6 +177,10 @@ export function SessionScreen({ id }: { id: string }) {
       durationMs: ms,
     });
     if (plan!.recovery) engine.recoverLife(0);
+    trackEvent("session_complete", {
+      kind: plan!.kind,
+      mistakes_bucket: firstTryMistakes === 0 ? "0" : firstTryMistakes <= 2 ? "1-2" : "3+",
+    });
   }
 
   if (done) return <Results plan={plan} total={total} mistakes={firstTryMistakes} xp={xp} ms={elapsed} />;
