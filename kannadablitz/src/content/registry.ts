@@ -1,5 +1,6 @@
 import type { LanguagePack } from "./schema";
 import { KANNADA_PACK } from "./packs/kn";
+import { TAMIL_PACK } from "./packs/ta";
 import { HINDI_PACK } from "./packs/hi";
 import { sanitizeImportedPack, validatePack, type ValidationReport } from "./validate";
 
@@ -7,6 +8,7 @@ const CUSTOM_KEY = "lj.packs.v1";
 
 export const BUILTIN_PACKS: Record<string, LanguagePack> = {
   [KANNADA_PACK.config.id]: KANNADA_PACK,
+  [TAMIL_PACK.config.id]: TAMIL_PACK,
   [HINDI_PACK.config.id]: HINDI_PACK,
 };
 

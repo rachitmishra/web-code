@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KANNADA_PACK } from "../content/packs/kn";
+import { TAMIL_PACK } from "../content/packs/ta";
 import { HINDI_PACK } from "../content/packs/hi";
 import { sanitizeImportedPack, validatePack } from "../content/validate";
 import { buildCurriculum, EXERCISES_PER_SUBLEVEL, REQUIRED_SUBLEVELS } from "./curriculum";
@@ -28,6 +29,37 @@ describe("Kannada content pack", () => {
   });
   it("only contains Kannada script in vocab entries", () => {
     for (const v of KANNADA_PACK.vocab) expect(v.script).toMatch(/^(?:[ಀ-೿\s/]|‌|‍)+$/);
+  });
+});
+
+describe("Tamil content pack", () => {
+  it("is valid with no warnings", () => {
+    const r = validatePack(TAMIL_PACK);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+    expect(r.stats.vocab).toBeGreaterThanOrEqual(200);
+    expect(r.stats.levels).toBe(12);
+  });
+  it("has no duplicate scripts in vocab", () => {
+    const scripts = TAMIL_PACK.vocab.map((v) => v.script);
+    expect(new Set(scripts).size).toBe(scripts.length);
+  });
+  it("only contains Tamil script in vocab entries", () => {
+    for (const v of TAMIL_PACK.vocab) expect(v.script).toMatch(/^(?:[\u0B80-\u0BFF\s/]|‌|‍)+$/);
+  });
+  it("builds and materialises the entire 12-level curriculum", () => {
+    const ta = buildCurriculum(TAMIL_PACK);
+    expect(ta.levels).toHaveLength(12);
+    const taIx = indexPack(TAMIL_PACK);
+    const rng = seeded(7);
+    const failures: string[] = [];
+    for (const l of ta.levels)
+      for (const s of l.sublevels)
+        s.plan.forEach((p, i) => {
+          if (!materialize(taIx, p, `${s.id}.${i}`, rng)) failures.push(`${s.id}#${i}:${p.type}`);
+        });
+    expect(failures).toEqual([]);
+    expect(TAMIL_PACK.mascot?.scenarios).toHaveLength(2);
   });
 });
 
