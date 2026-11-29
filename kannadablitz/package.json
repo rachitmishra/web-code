@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "deploy": "npm run build && npx firebase-tools deploy",
     "deploy:hosting": "npm run build && npx firebase-tools deploy --only hosting",
+    "packs:export": "node scripts/export-packs.mjs",
     "test": "vitest run"
   },
   "dependencies": {

@@ -26,10 +26,11 @@ export const TAMIL_PACK: LanguagePack = {
     writingTip:
       "Tamil letters are built from smooth clockwise loops and crisp horizontal/vertical strokes. Practice the base consonant first, then attach vowel signs (உயிர்மெய்).",
     romanisation: "Adi's Spoken Tamil scheme: macrons (ā, ē, ī, ō, ū) are long vowels; ḷ, ṇ are retroflex; ṛ/zh is ழ",
-    version: "1.1.0",
+    version: "1.2.0",
     sources: [
       "T. V. Adikesavalu, Common Spoken Tamil Made Easy (3rd ed., Digital Version 2007), Christian Medical College, Vellore",
       "Jeyapandian Kottalam, Learning Tamil by Yourself: Classical to Contemporary, Literary and Colloquial (2021)",
+      "R. E. Asher & E. Annamalai, Colloquial Tamil: The Complete Course for Beginners (Routledge, 2002)",
     ],
   },
   letters: TA_LETTERS,

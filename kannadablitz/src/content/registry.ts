@@ -1,18 +1,69 @@
 import type { LanguagePack } from "./schema";
 import { KANNADA_PACK } from "./packs/kn";
-import { TAMIL_PACK } from "./packs/ta";
-import { HINDI_PACK } from "./packs/hi";
+import { taPhonetic } from "./packs/ta/phonetics";
+import { hasTamil, taToRoman } from "./packs/ta/romanize";
 import { sanitizeImportedPack, validatePack, type ValidationReport } from "./validate";
 
 const CUSTOM_KEY = "lj.packs.v1";
 
+/** Only Kannada is bundled as the default built-in language pack. */
 export const BUILTIN_PACKS: Record<string, LanguagePack> = {
   [KANNADA_PACK.config.id]: KANNADA_PACK,
-  [TAMIL_PACK.config.id]: TAMIL_PACK,
-  [HINDI_PACK.config.id]: HINDI_PACK,
 };
 
 export const DEFAULT_PACK_ID = KANNADA_PACK.config.id;
+
+export interface DownloadablePackMeta {
+  id: string;
+  name: string;
+  nativeName: string;
+  brand: string;
+  region: string;
+  scriptName: string;
+  fontFamily: string;
+  version: string;
+  levels: number;
+  words: number;
+  phrases: number;
+  readings: number;
+  /** Path inside Firebase Storage (e.g. "packs/ta.json"). */
+  storagePath: string;
+}
+
+/** Language packs hosted in Firebase Storage and downloaded on demand. */
+export const DOWNLOADABLE_PACKS: DownloadablePackMeta[] = [
+  {
+    id: "ta",
+    name: "Tamil",
+    nativeName: "தமிழ்",
+    brand: "Namma Tamil",
+    region: "Tamil Nadu",
+    scriptName: "Tamil script (தமிழ் எழுத்து)",
+    fontFamily: '"Baloo Thambi 2", "Noto Sans Tamil", "Latha", system-ui, sans-serif',
+    version: "1.2.0",
+    levels: 12,
+    words: 634,
+    phrases: 68,
+    readings: 11,
+    storagePath: "packs/ta.json",
+  },
+];
+
+/**
+ * Re-attach lightweight runtime helpers (phonetics, romanisation, speech fallback)
+ * for packs loaded from JSON (Firebase Storage or local import).
+ */
+function attachPackHelpers(pack: LanguagePack): LanguagePack {
+  if (pack.config.id === "ta") {
+    return {
+      ...pack,
+      phonetics: taPhonetic,
+      romanize: (script) => (hasTamil(script) ? taToRoman(script) : ""),
+      sayScript: (script) => (hasTamil(script) ? taToRoman(script) : ""),
+    };
+  }
+  return pack;
+}
 
 function readCustom(): Record<string, LanguagePack> {
   try {
@@ -21,7 +72,7 @@ function readCustom(): Record<string, LanguagePack> {
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const out: Record<string, LanguagePack> = {};
     for (const [id, pkg] of Object.entries(parsed)) {
-      if (validatePack(pkg).ok) out[id] = sanitizeImportedPack(pkg as LanguagePack);
+      if (validatePack(pkg).ok) out[id] = attachPackHelpers(sanitizeImportedPack(pkg as LanguagePack));
     }
     return out;
   } catch {
@@ -41,7 +92,11 @@ export function isBuiltin(id: string): boolean {
   return id in BUILTIN_PACKS;
 }
 
-/** Validate + persist an imported pack. Built-in ids cannot be overwritten. */
+export function isDownloadableId(id: string): boolean {
+  return DOWNLOADABLE_PACKS.some((p) => p.id === id);
+}
+
+/** Validate + persist an imported or downloaded pack. Built-in ids cannot be overwritten. */
 export function importPack(json: string): ValidationReport & { id?: string } {
   let parsed: unknown;
   try {

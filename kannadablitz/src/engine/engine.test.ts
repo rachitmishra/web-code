@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { KANNADA_PACK } from "../content/packs/kn";
 import { TAMIL_PACK } from "../content/packs/ta";
 import { HINDI_PACK } from "../content/packs/hi";
+import { BUILTIN_PACKS, DOWNLOADABLE_PACKS, exportPack, getPack, importPack, listPacks, removePack } from "../content/registry";
 import { sanitizeImportedPack, validatePack } from "../content/validate";
 import { buildCurriculum, EXERCISES_PER_SUBLEVEL, REQUIRED_SUBLEVELS } from "./curriculum";
 import { checkSentence, comboTracePlans, indexPack, materialize, materializeAll, sentencePracticePlans, splitAksharas, wordSwipePlans } from "./exercises";
@@ -60,6 +61,22 @@ describe("Tamil content pack", () => {
         });
     expect(failures).toEqual([]);
     expect(TAMIL_PACK.mascot?.scenarios).toHaveLength(2);
+  });
+  it("keeps Kannada as the sole built-in default and Tamil as downloadable", () => {
+    expect(Object.keys(BUILTIN_PACKS)).toEqual(["kn"]);
+    expect(DOWNLOADABLE_PACKS.map((p) => p.id)).toContain("ta");
+    const taMeta = DOWNLOADABLE_PACKS.find((p) => p.id === "ta")!;
+    expect(taMeta.storagePath).toBe("packs/ta.json");
+    const res = importPack(exportPack(TAMIL_PACK));
+    expect(res.ok).toBe(true);
+    expect(res.id).toBe("ta");
+    expect("ta" in listPacks()).toBe(true);
+    const loaded = getPack("ta");
+    expect(typeof loaded.phonetics).toBe("function");
+    expect(typeof loaded.romanize).toBe("function");
+    expect(loaded.romanize?.("வணக்கம்")).toBeTruthy();
+    removePack("ta");
+    expect("ta" in listPacks()).toBe(false);
   });
 });
 

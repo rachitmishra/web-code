@@ -1,5 +1,6 @@
 import type { LanguagePack, VocabEntry } from "../../schema";
 import vocab from "./vocab.json";
+import { KN_SPOKEN_VOCAB } from "./vocab_spoken";
 import { KN_LETTERS } from "./letters";
 import { KN_PHRASES } from "./phrases";
 import { KN_SENTENCES } from "./sentences";
@@ -27,13 +28,14 @@ export const KANNADA_PACK: LanguagePack = {
     writingTip:
       "Most Kannada strokes run anti-clockwise. Start at the bottom-left of the loop and sweep upward for the rounded, pearl-like shape (ಮುತ್ತಿನಂಥ ಅಕ್ಷರ).",
     romanisation: "Halemane scheme: doubled vowels are long (aa, ii), capitals are retroflex (T, D, N, L)",
-    version: "3.0.0",
+    version: "3.1.0",
     sources: [
       "Lingadevaru Halemane, Kannada: A Self Instructional Course, Kannada Development Authority, Govt. of Karnataka (3rd ed., 2012)",
+      "N. D. Krishna Murthy, Dr. S. M. Ramachandra Swamy & Abdul Rehman Pasha, Spoken Kannada (Part 01), Kannada Sahitya Parishattu, Bengaluru (1980 / 2002)",
     ],
   },
   letters: KN_LETTERS,
-  vocab: attachArt(vocab as VocabEntry[]),
+  vocab: attachArt([...(vocab as VocabEntry[]), ...KN_SPOKEN_VOCAB]),
   phrases: KN_PHRASES,
   sentences: KN_SENTENCES,
   readings: KN_READINGS,

@@ -395,7 +395,7 @@ const KN_HERITAGE_CORE: HeritageEntry[] = [
     region: "Mysuru · State Festival",
     title: "Mysuru Dasara — Nadahabba",
     titleScript: "ಮೈಸೂರು ದಸರಾ",
-    titleRoman: "maisuru dasaraa",
+    titleRoman: "maisuuru dasaraa",
     summary: "Ten nights of classical concerts, doll displays, and 100,000 golden bulbs illuminating Amba Vilas Palace.",
     story:
       "Celebrated for over 400 years, Mysuru Dasara is Karnataka's Nadahabba (state festival) — filled with Gombe Habba dolls, palace concerts, and the Jamboo Savari.",
@@ -554,7 +554,7 @@ const KN_HERITAGE_CORE: HeritageEntry[] = [
       },
       {
         script: "ವಾದ್ಯಗಳ ಸದ್ದು, ಜನರ ಚಪ್ಪಾಳೆ ಮತ್ತು ಹರ್ಷೋದ್ಗಾರಗಳಿಂದ ಇಡೀ ಊರು ಹಬ್ಬದ ವಾತಾವರಣದಿಂದ ತುಂಬಿರುತ್ತದೆ. ಇದು ಭೂಮಿ ಮತ್ತು ಪ್ರಕೃತಿಗೆ ಕೃತಜ್ಞತೆ ಸಲ್ಲಿಸುವ ಸಮಯ.",
-        roman: "vaadyagaLa saddu, janara chappaaLe mattu harShoodgaaragaLinda iDii uuru habbada vaataavaraNadinda tumbiruttade. idu bhuumi mattu prakRutige kRutajnate sllisuva samaya.",
+        roman: "vaadyagaLa saddu, janara chappaaLe mattu harShoodgaaragaLinda iDii uuru habbada vaataavaraNadinda tumbiruttade. idu bhuumi mattu prakRutige kRutajnate sallisuva samaya.",
         meaning: "With the sound of drums, clapping, and cheers, the whole town fills with festive energy. It is a time to offer gratitude to the earth and nature.",
       },
       {
@@ -738,7 +738,7 @@ const KN_HERITAGE_CORE: HeritageEntry[] = [
       },
       {
         script: "ರಾಗಿ ಬೀಸುವ ಪದ, ಸೋಬಾನೆ ಪದ ಮತ್ತು ಲಾವಣಿಗಳು ಕನ್ನಡ ಜಾನಪದದ ಸಿರಿವಂತಿಕೆಯನ್ನು ತೋರಿಸುತ್ತವೆ. ಇವುಗಳಲ್ಲಿ ಹಳ್ಳಿಯ ಬದುಕು, ಪ್ರೀತಿ ಮತ್ತು ಪ್ರಕೃತಿಯ ಸೊಬಗು ಇರುತ್ತದೆ.",
-        roman: "raagi biisuva pada, soobaane pada mattu laavaNigaLu kannaDa jaanapadada sirivantibeyannu toorisuttave. ivugaLalli haLLiya baduku, priiti mattu prakRutiya sobagu iruttade.",
+        roman: "raagi biisuva pada, soobaane pada mattu laavaNigaLu kannaDa jaanapadada sirivantikeyannu toorisuttave. ivugaLalli haLLiya baduku, priiti mattu prakRutiya sobagu iruttade.",
         meaning: "Ragi-grinding songs, Sobane wedding songs, and Lavani ballads show the richness of Kannada folklore. They capture village life, love, and nature's beauty.",
       },
       {
@@ -952,6 +952,39 @@ const KN_HERITAGE_CORE: HeritageEntry[] = [
       "Weaving centres: Mysuru, Ilkal, Molakalmuru, Udupi",
     ],
     postcardArt: "mullayanagiri",
+  },
+  {
+    id: "kn.her.parishattu",
+    category: "stories",
+    region: "Chamarajapet · Bengaluru",
+    title: "Kannada Sahitya Parishattu & Spoken Kannada",
+    titleScript: "ಕನ್ನಡ ಸಾಹಿತ್ಯ ಪರಿಷತ್ತು",
+    titleRoman: "kannaDa saahitya pariShattu",
+    summary: "Founded in 1915 in Bengaluru, the premier Kannada literary academy pioneered friendly Spoken Kannada courses for newcomers.",
+    story:
+      "Headquartered on Pampa Mahakavi Road in Chamarajapet, Kannada Sahitya Parishattu has published over 1,600 affordable books and launched structured Spoken Kannada (ಮಾತಾಡುವ ಕನ್ನಡ) lessons in 1980 to help newcomers feel at home in Bengaluru.",
+    keyTerm: { script: "ಮಾತಾಡುವ ಕನ್ನಡ", roman: "maataaDuva kannaDa", meaning: "Spoken Kannada" },
+    paragraphs: [
+      {
+        script: "ಬೆಂಗಳೂರಿನ ಚಾಮರಾಜಪೇಟೆಯ ಪಂಪ ಮಹಾಕವಿ ರಸ್ತೆಯಲ್ಲಿರುವ ಕನ್ನಡ ಸಾಹಿತ್ಯ ಪರಿಷತ್ತು 1915ರಲ್ಲಿ ಸ್ಥಾಪನೆಯಾಯಿತು. ಕನ್ನಡ ಭಾಷೆ, ಸಾಹಿತ್ಯ ಮತ್ತು ಸಂಸ್ಕೃತಿಯ ಬೆಳವಣಿಗೆಗಾಗಿ ಇದು ಶತಮಾನದಿಂದ ಶ್ರಮಿಸುತ್ತಿದೆ.",
+        roman: "bengaLuurina chaamaraajapeeTeya pampa mahaakavi rasteyalliruva kannaDa saahitya pariShattu 1915ralli sthaapaneyaayitu. kannaDa bhaaShe, saahitya mattu samskRutiya beLavaNigegaagi idu shatamaanadinda shramisuttide.",
+        meaning: "Located on Pampa Mahakavi Road in Chamarajapet, Bengaluru, Kannada Sahitya Parishattu was founded in 1915 and has nurtured Kannada language, literature, and culture for over a century.",
+      },
+      {
+        script: "ಅನ್ಯಭಾಷೆಯ ಜನರು ಸ್ಥಳೀಯರೊಂದಿಗೆ ಸೌಹಾರ್ದಯುತವಾಗಿ ಬಾಳಿ ಬದುಕಲು 1980ರಲ್ಲಿ ಪರಿಷತ್ತು 'ಮಾತಾಡುವ ಕನ್ನಡ' ತರಗತಿಗಳನ್ನು ಮತ್ತು ಪುಸ್ತಕಗಳನ್ನು ಆರಂಭಿಸಿತು.",
+        roman: "anyabhaaSheya janaru sthaLiiyarondige sauhaardayutavaagi baaLi badukalu 1980ralli pariShattu 'maataaDuva kannaDa' taragatigaLannu mattu pustakagaLannu aarambhisitu.",
+        meaning: "So that speakers of other languages could live harmoniously with locals, the Parishattu launched 'Spoken Kannada' classes and textbooks in 1980.",
+      },
+    ],
+    glossary: [
+      { script: "ಪರಿಷತ್ತು", roman: "pariShattu", meaning: "Academy / council" },
+      { script: "ನಾಡು-ನುಡಿ", roman: "naaDu-nuDi", meaning: "Land and language" },
+      { script: "ತರಗತಿ", roman: "taragati", meaning: "Class / course" },
+    ],
+    references: [
+      "Kannada Sahitya Parishattu, Spoken Kannada (Part 01), Bengaluru (1980 / 2002)",
+    ],
+    postcardArt: "bengaluru",
   },
 ];
 

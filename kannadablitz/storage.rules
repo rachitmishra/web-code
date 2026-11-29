@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public read-only access for downloadable language packs (e.g. packs/ta.json)
+    match /packs/{packFile} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Deny all other paths by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

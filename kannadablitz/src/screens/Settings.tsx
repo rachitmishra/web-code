@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { go } from "../app/router";
 import type { NewsFeedSpec, Topic } from "../content/schema";
-import { exportPack, isBuiltin } from "../content/registry";
+import { DOWNLOADABLE_PACKS, exportPack, isBuiltin, isDownloadableId } from "../content/registry";
 import { validatePack, type ValidationReport } from "../content/validate";
 import { APP_VERSION, BUILD_ID, submitFeedback, trackEvent, type FeedbackCategory } from "../engine/analytics";
 import { TOPIC_LABEL } from "../engine/curriculum";
@@ -25,8 +25,9 @@ function download(name: string, text: string) {
 }
 
 export function Settings() {
-  const { state, update, packs, pack, selectPack, importPackJson, deletePack, reset, sync } = useEngine();
+  const { state, update, packs, pack, selectPack, downloadPack, downloadingPackId, importPackJson, deletePack, reset, sync } = useEngine();
   const [report, setReport] = useState<(ValidationReport & { id?: string }) | null>(null);
+  const [downloadMsg, setDownloadMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [paste, setPaste] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
   const [restoreKey, setRestoreKey] = useState("");
@@ -85,6 +86,19 @@ export function Settings() {
   };
 
   const runImport = (text: string) => setReport(importPackJson(text));
+
+  const handleDownloadPack = async (packId: string, label: string) => {
+    setDownloadMsg(null);
+    const res = await downloadPack(packId);
+    if (res.ok) {
+      trackEvent("pack_download", { packId });
+      setDownloadMsg({ ok: true, text: `${label} downloaded and ready for offline learning.` });
+    } else {
+      setDownloadMsg({ ok: false, text: res.error ?? `Could not download ${label}.` });
+    }
+  };
+
+  const availableDownloads = DOWNLOADABLE_PACKS.filter((d) => !(d.id in packs));
 
   const copyTag = () => {
     if (!sync.tag) return;
@@ -340,17 +354,65 @@ export function Settings() {
 
       <section className="card stack">
         <div className="row between"><h3>Languages</h3><button type="button" className="btn sm" onClick={() => go({ name: "content" })}><Icon name="settings" /> Content studio</button></div>
-        {Object.values(packs).map((p) => (
-          <div key={p.config.id} className={`option-card ${p.config.id === pack.config.id ? "active" : ""}`}>
-            <span className="native" lang={p.config.id} style={{ fontSize: 28, minWidth: 80, textAlign: "center", fontFamily: p.config.fontFamily }}>{p.config.nativeName}</span>
-            <span className="stack" style={{ gap: 2, flex: 1 }}>
-              <strong>{p.config.name} <span className="muted" style={{ fontWeight: 600, fontSize: 12 }}>v{p.config.version}</span></strong>
-              <span className="muted" style={{ fontSize: 12 }}>{p.levels.length} levels · {p.vocab.length} words · {isBuiltin(p.config.id) ? "built-in" : "imported"}</span>
-            </span>
-            {p.config.id === pack.config.id ? <span className="tag leaf">Active</span> : <button type="button" className="btn sm" onClick={() => selectPack(p.config.id)}>Switch</button>}
-            {!isBuiltin(p.config.id) && <button type="button" className="icon-btn" aria-label={`Remove ${p.config.name}`} onClick={() => deletePack(p.config.id)}><Icon name="trash" /></button>}
-          </div>
-        ))}
+        {Object.values(packs).map((p) => {
+          const remote = DOWNLOADABLE_PACKS.find((d) => d.id === p.config.id);
+          const hasUpdate = remote && remote.version !== p.config.version;
+          const badge = isBuiltin(p.config.id) ? "default · built-in" : isDownloadableId(p.config.id) ? "downloaded" : "imported";
+          return (
+            <div key={p.config.id} className={`option-card ${p.config.id === pack.config.id ? "active" : ""}`}>
+              <span className="native" lang={p.config.id} style={{ fontSize: 28, minWidth: 80, textAlign: "center", fontFamily: p.config.fontFamily }}>{p.config.nativeName}</span>
+              <span className="stack" style={{ gap: 2, flex: 1 }}>
+                <strong>{p.config.name} <span className="muted" style={{ fontWeight: 600, fontSize: 12 }}>v{p.config.version}</span></strong>
+                <span className="muted" style={{ fontSize: 12 }}>{p.levels.length} levels · {p.vocab.length} words · {badge}</span>
+              </span>
+              {hasUpdate && (
+                <button
+                  type="button"
+                  className="btn sm"
+                  disabled={downloadingPackId !== null}
+                  onClick={() => void handleDownloadPack(p.config.id, p.config.name)}
+                >
+                  <Icon name="download" /> {downloadingPackId === p.config.id ? "Updating…" : `Update v${remote.version}`}
+                </button>
+              )}
+              {p.config.id === pack.config.id ? <span className="tag leaf">Active</span> : <button type="button" className="btn sm" onClick={() => selectPack(p.config.id)}>Switch</button>}
+              {!isBuiltin(p.config.id) && <button type="button" className="icon-btn" aria-label={`Remove ${p.config.name}`} onClick={() => deletePack(p.config.id)}><Icon name="trash" /></button>}
+            </div>
+          );
+        })}
+
+        {availableDownloads.length > 0 && (
+          <>
+            <span className="eyebrow" style={{ marginTop: 4 }}>Available to download</span>
+            {availableDownloads.map((d) => {
+              const busy = downloadingPackId === d.id;
+              return (
+                <div key={d.id} className="option-card">
+                  <span className="native" lang={d.id} style={{ fontSize: 28, minWidth: 80, textAlign: "center", fontFamily: d.fontFamily }}>{d.nativeName}</span>
+                  <span className="stack" style={{ gap: 2, flex: 1 }}>
+                    <strong>{d.name} <span className="muted" style={{ fontWeight: 600, fontSize: 12 }}>v{d.version}</span></strong>
+                    <span className="muted" style={{ fontSize: 12 }}>{d.levels} levels · {d.words} words · {d.readings} readings · cloud pack</span>
+                  </span>
+                  <button
+                    type="button"
+                    className="btn primary sm"
+                    disabled={downloadingPackId !== null}
+                    onClick={() => void handleDownloadPack(d.id, d.name)}
+                  >
+                    <Icon name="download" /> {busy ? "Downloading…" : "Download"}
+                  </button>
+                </div>
+              );
+            })}
+          </>
+        )}
+
+        {downloadMsg && (
+          <p role="status" style={{ fontSize: 13, fontWeight: 700, margin: 0, color: downloadMsg.ok ? "var(--leaf)" : "var(--danger)" }}>
+            {downloadMsg.text}
+          </p>
+        )}
+
         <p className="muted" style={{ fontSize: 13 }}>Progress is kept separately for each language.</p>
         <hr className="divider" />
         <h3>Import a language pack</h3>
@@ -381,7 +443,7 @@ export function Settings() {
         <div className="setting-row">
           <div>
             <strong>Send feedback</strong>
-            <p className="muted" style={{ fontSize: 13 }}>Report a bug, suggest a Kannada word, or share an idea — completely anonymous.</p>
+            <p className="muted" style={{ fontSize: 13 }}>Report a bug, suggest a {pack.config.name} word, or share an idea — completely anonymous.</p>
           </div>
           <button
             type="button"
@@ -406,43 +468,81 @@ export function Settings() {
 
       {feedbackOpen && (
         <Modal sheet label="Send feedback" onClose={() => setFeedbackOpen(false)}>
-          <div className="stack" style={{ gap: 12 }}>
-            <div>
-              <span className="eyebrow">Anonymous feedback</span>
-              <h2 style={{ marginTop: 2 }}>Help improve {pack.config.brand ?? pack.config.name}</h2>
+          <div className="fb-sheet">
+            <div className="fb-head">
+              <div>
+                <span className="eyebrow">Anonymous feedback</span>
+                <h2 style={{ marginTop: 2 }}>Help improve {pack.config.brand ?? pack.config.name}</h2>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Close feedback sheet"
+                onClick={() => setFeedbackOpen(false)}
+              >
+                <Icon name="x" />
+              </button>
             </div>
-            <div className="row wrap" style={{ gap: 6 }}>
-              {(["bug", "feature", "content", "other"] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`chip ${fbCategory === cat ? "active" : ""}`}
-                  aria-pressed={fbCategory === cat}
-                  onClick={() => setFbCategory(cat)}
-                >
-                  {cat === "bug" ? "Bug" : cat === "feature" ? "Feature idea" : cat === "content" ? "Kannada content" : "Other"}
-                </button>
-              ))}
+
+            <div className="fb-section">
+              <span className="fb-label">What is this about?</span>
+              <div className="fb-cats" role="group" aria-label="Feedback category">
+                {([
+                  { id: "bug", label: "Bug report", icon: "x" },
+                  { id: "feature", label: "Feature idea", icon: "spark" },
+                  { id: "content", label: `${pack.config.name} content`, icon: "book" },
+                  { id: "other", label: "Other", icon: "chat" },
+                ] as const).map((cat) => {
+                  const active = fbCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      className={`fb-cat ${active ? "active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => setFbCategory(cat.id)}
+                    >
+                      <Icon name={cat.icon} />
+                      <span>{cat.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <textarea
-              className="textarea"
-              rows={4}
-              maxLength={500}
-              placeholder="Tell us what worked well or what we can make better…"
-              value={fbMessage}
-              onChange={(e) => setFbMessage(e.target.value)}
-              aria-label="Feedback message"
-            />
-            <p className="muted" style={{ fontSize: 12, margin: 0 }}>
-              No personal info is attached — only your message, category, and app build ({APP_VERSION} · {BUILD_ID}).
-            </p>
+
+            <div className="fb-section">
+              <div className="row between">
+                <label htmlFor="fb-msg" className="fb-label">Your message</label>
+                <span className="muted" style={{ fontSize: 12, fontWeight: 700 }}>{fbMessage.length}/500</span>
+              </div>
+              <textarea
+                id="fb-msg"
+                className="input fb-textarea"
+                rows={4}
+                maxLength={500}
+                placeholder="Tell us what worked well, spot a typo, or suggest a feature…"
+                value={fbMessage}
+                onChange={(e) => setFbMessage(e.target.value)}
+                aria-label="Feedback message"
+              />
+            </div>
+
+            <div className="fb-privacy">
+              <Icon name="check" />
+              <span>Anonymous · No personal info attached · Build {APP_VERSION} ({BUILD_ID})</span>
+            </div>
+
             {fbStatus && (
-              <p role="status" style={{ fontSize: 13, fontWeight: 700, margin: 0, color: fbStatus.ok ? "var(--leaf)" : "var(--danger)" }}>
-                {fbStatus.text}
-              </p>
+              <div role="status" className={`fb-status ${fbStatus.ok ? "ok" : "err"}`}>
+                <Icon name={fbStatus.ok ? "check" : "x"} />
+                <span>{fbStatus.text}</span>
+              </div>
             )}
-            <div className="row" style={{ gap: 8 }}>
-              <button type="button" className="btn" onClick={() => setFeedbackOpen(false)}>Close</button>
+
+            <div className="fb-actions">
+              <button type="button" className="btn" onClick={() => setFeedbackOpen(false)}>
+                {fbStatus?.ok ? "Done" : "Cancel"}
+              </button>
               <button
                 type="button"
                 className="btn primary"

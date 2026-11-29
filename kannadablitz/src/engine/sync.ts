@@ -24,16 +24,21 @@ let cachedApp: FirebaseApp | null = null;
 let cachedAuth: Auth | null = null;
 let cachedDb: Firestore | null = null;
 
-function getFirebase() {
+export function getFirebaseApp(): FirebaseApp {
   if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) {
-    throw new Error("Cloud sync is not configured (missing VITE_FIREBASE_* env vars).");
+    throw new Error("Firebase is not configured (missing VITE_FIREBASE_* env vars).");
   }
   if (!cachedApp) {
     cachedApp = getApps()[0] ?? initializeApp(FIREBASE_CONFIG);
-    cachedAuth = getAuth(cachedApp);
-    cachedDb = getFirestore(cachedApp);
   }
-  return { auth: cachedAuth!, db: cachedDb! };
+  return cachedApp;
+}
+
+function getFirebase() {
+  const app = getFirebaseApp();
+  if (!cachedAuth) cachedAuth = getAuth(app);
+  if (!cachedDb) cachedDb = getFirestore(app);
+  return { auth: cachedAuth, db: cachedDb };
 }
 
 /** Convert a display name into a clean lowercase username prefix. */

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { go } from "../app/router";
+import { DOWNLOADABLE_PACKS } from "../content/registry";
 import { switchPack } from "../engine/progress";
 import { useEngine } from "../engine/store";
 import { Icon } from "../ui/Icon";
@@ -20,7 +21,7 @@ const REASONS = [
 ];
 
 export function Onboarding() {
-  const { packs, state, update, pack, sync } = useEngine();
+  const { packs, state, update, pack, sync, downloadPack, downloadingPackId } = useEngine();
   const [step, setStep] = useState(0);
   const [langId, setLangId] = useState(state.activePack);
   const [reason, setReason] = useState("");
@@ -30,7 +31,16 @@ export function Onboarding() {
   const [restoreOpen, setRestoreOpen] = useState(false);
   const [restoreKey, setRestoreKey] = useState("");
   const [restoreErr, setRestoreErr] = useState<string | null>(null);
+  const [downloadErr, setDownloadErr] = useState<string | null>(null);
   const chosen = packs[langId] ?? pack;
+  const availableDownloads = DOWNLOADABLE_PACKS.filter((d) => !(d.id in packs));
+
+  const handleDownloadLang = async (id: string) => {
+    setDownloadErr(null);
+    const res = await downloadPack(id);
+    if (res.ok && res.id) setLangId(res.id);
+    else if (res.error) setDownloadErr(res.error);
+  };
 
   const handleRestore = async () => {
     setRestoreErr(null);
@@ -121,6 +131,27 @@ export function Onboarding() {
                   </button>
                 );
               })}
+              {availableDownloads.map((d) => {
+                const busy = downloadingPackId === d.id;
+                return (
+                  <div key={d.id} className="option-card onboard-lang">
+                    <span className="onboard-lang-glyph native" lang={d.id} style={{ fontFamily: d.fontFamily }}>{d.nativeName}</span>
+                    <span className="stack" style={{ gap: 2, flex: 1, minWidth: 0 }}>
+                      <strong style={{ fontSize: 17 }}>{d.name}</strong>
+                      <span className="muted" style={{ fontSize: 13 }}>{d.levels} levels · {d.words} words · downloadable</span>
+                    </span>
+                    <button
+                      type="button"
+                      className="btn sm primary"
+                      disabled={downloadingPackId !== null}
+                      onClick={() => void handleDownloadLang(d.id)}
+                    >
+                      <Icon name="download" /> {busy ? "Downloading…" : "Download"}
+                    </button>
+                  </div>
+                );
+              })}
+              {downloadErr && <p role="status" style={{ color: "var(--danger)", fontSize: 13, fontWeight: 700, margin: 0 }}>{downloadErr}</p>}
             </div>
           </div>
         )}

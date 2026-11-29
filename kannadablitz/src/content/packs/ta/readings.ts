@@ -188,4 +188,44 @@ export const TA_READINGS: Reading[] = [
       explanation: "எல்லாரும் எழுந்து நின்று கைதட்டிப் பாராட்டினார்கள் — everyone stood up, clapped, and praised the artist.",
     },
   },
+  {
+    id: "ta.r10",
+    title: "An Outing to Mahabalipuram",
+    titleScript: "மகாபலிபுரம் பயணம்",
+    script:
+      "ஞாயிற்றுக்கிழமை அனி, மெல்லி, சாரா மூணு பேரும் மகாபலிபுரம் போகத் திட்டம் போட்டாங்க. அங்கே அழகான கடற்கரையும் கடல் ஓரமா பல்லவர் காலச் சிற்பங்களும் இருக்கு. எல்லாரும் வீட்டிலிருந்து சாப்பாடு கொண்டுவந்தாங்க. அனி புளியோதரையும் தயிர்ச்சோறும் ஊறுகாயும் கொண்டுவந்தா. மெல்லி பூரி கிழங்கும் மெது வடையும் கொண்டுவந்தா. காலைல சரியா பத்து மணிக்குக் கிளம்பினாங்க.",
+    meaning:
+      "On Sunday, Ani, Melli, and Sarah planned an outing to Mahabalipuram. There is a beautiful beach there and Pallava-era rock sculptures along the shore. Each brought food from home: Ani brought tamarind rice, curd rice, and pickle, and Melli brought puri with potato curry and medu vada. They set off at ten in the morning sharp.",
+    question: {
+      prompt: "What historical sight did the friends go to see at Mahabalipuram?",
+      options: [
+        "Chola bronze museums",
+        "Pallava-era rock sculptures by the sea",
+        "A mountain tea estate",
+        "A railway workshop",
+      ],
+      answer: 1,
+      explanation: "பல்லவர் காலச் சிற்பங்கள் (pallavar kāla sirpangaḷ) — Pallava-era rock sculptures along the seashore.",
+    },
+  },
+  {
+    id: "ta.r11",
+    title: "The Elephant Contest at Mudumalai",
+    titleScript: "முதுமலை யானைப் பந்தயம்",
+    script:
+      "முதுமலை சரணாலயத்துக்குள்ளே பஸ் நுழைஞ்சப்போ டமார்னு ஒரு சத்தம் கேட்டுது. பஸ் நின்ன உடனே எல்லாரும் மடமடன்னு இறங்கி ஓடினாங்க. அங்கே பழகுன யானைகளுக்கு ஒரு பந்தயம் நடத்திக்கிட்டிருந்தாங்க. ஓட்டப்பந்தயத்துல ஒரு குட்டி யானை குடுகுடுன்னு ஓடி முதல்ல வந்தது. கயிறு இழுக்கிற விளையாட்டுல ஒரு யானை எதிர்ப்பக்கம் இருந்த நூறு பேரை பட்னு ஒரு நிமிஷத்துல இழுத்துருச்சு. எல்லா நிகழ்ச்சியும் ரொம்ப கலகலப்பா இருந்தது.",
+    meaning:
+      "When the bus entered Mudumalai Sanctuary, a loud bang sounded. As soon as the bus stopped, everyone hopped off briskly and ran over. A contest for trained elephants was underway! In the race, a baby elephant scampered fast and came first. In tug-of-war, one elephant yanked a hundred people on the other side over the line in a flash. Every event was lively and fun.",
+    question: {
+      prompt: "What did the elephant do in the tug-of-war game (கயிறு இழுக்கிற விளையாட்டு)?",
+      options: [
+        "It fell asleep under a tree",
+        "It pulled a hundred people across in a minute",
+        "It drank sugarcane juice",
+        "It swam across a river",
+      ],
+      answer: 1,
+      explanation: "நூறு பேரை ஒரு நிமிஷத்துல இழுத்துருச்சு — it pulled a hundred people across in a single minute.",
+    },
+  },
 ];

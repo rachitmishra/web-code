@@ -13,6 +13,7 @@ import { dayKey } from "./date";
 import { hashString } from "./rng";
 import { loadArtOverrides, resolveArt, saveArtOverrides, type ArtOverrides, type ResolvedArt } from "./illustration";
 import { generateSyncTag, loadSyncMeta, normalizeSyncTag, pullCloudState, pushCloudState, saveSyncMeta } from "./sync";
+import { downloadPackFromStorage, type DownloadPackResult } from "./packStorage";
 
 const STATE_KEY = "lj.state.v3";
 
@@ -60,6 +61,8 @@ export interface Engine {
   revealDaily: () => void;
   recoverLife: (cost?: number) => void;
   selectPack: (id: string) => void;
+  downloadPack: (id: string) => Promise<DownloadPackResult>;
+  downloadingPackId: string | null;
   importPackJson: (json: string) => ValidationReport & { id?: string };
   deletePack: (id: string) => void;
   reset: () => void;
@@ -71,6 +74,7 @@ const Ctx = createContext<Engine | null>(null);
 export function EngineProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(load);
   const [packsVersion, setPacksVersion] = useState(0);
+  const [downloadingPackId, setDownloadingPackId] = useState<string | null>(null);
   const [rewards, setRewards] = useState<RewardEvent[]>([]);
   const [artOverrides, setArtOverrides] = useState<ArtOverrides>(loadArtOverrides);
   const initialSync = useMemo(() => loadSyncMeta(), []);
@@ -211,6 +215,17 @@ export function EngineProvider({ children }: { children: ReactNode }) {
     revealDaily: () => update((s) => revealDailyWord(s, dailyWord.id, Date.now())),
     recoverLife: (cost = 0) => update((s) => restoreLife(s, cost)),
     selectPack: (id) => update((s) => switchPack(s, id)),
+    downloadingPackId,
+    downloadPack: async (id) => {
+      setDownloadingPackId(id);
+      try {
+        const res = await downloadPackFromStorage(id);
+        if (res.ok) setPacksVersion((v) => v + 1);
+        return res;
+      } finally {
+        setDownloadingPackId(null);
+      }
+    },
     importPackJson: (json) => {
       const res = importPack(json);
       if (res.ok) setPacksVersion((v) => v + 1);

@@ -456,4 +456,63 @@ export const TA_HERITAGE: HeritageEntry[] = [
     ],
     references: ["Jeyapandian Kottalam, Learning Tamil by Yourself, Ch. 9–10 (Colloquial Tamil & Cinema)"],
   },
+
+  // Enriched entries from R. E. Asher & E. Annamalai's "Colloquial Tamil"
+  {
+    id: "ta.h.calendar",
+    category: "traditions",
+    region: "Across Tamil Nadu",
+    title: "Tamil Months & Wedding Invitations",
+    titleScript: "தமிழ் மாதங்களும் திருமண அழைப்பும்",
+    titleRoman: "thamiṛ mādhangaḷum thirumaṇa aṛaippum",
+    summary: "Twelve solar months from Chithirai (mid-April) to Panguni (mid-March), and the warm tradition of in-person spoken wedding invitations.",
+    story: "Featured in Colloquial Tamil Lesson 16, Tamil dates follow a solar calendar while personal hospitality shines in how families invite loved ones.",
+    keyTerm: { script: "முகூர்த்தம்", roman: "mugūrththam", meaning: "auspicious wedding hour" },
+    paragraphs: [
+      {
+        script: "தமிழ் நாட்காட்டியில் சித்திரை முதல் பங்குனி வரை பன்னிரண்டு மாதங்கள் உள்ளன. சித்திரை முதல் நாள் ஏப்ரல் பதினைந்தாம் தேதி வாக்கில் தொடங்கும்.",
+        roman: "thamiṛ nātkāttiyil chiththirai mudhal panguni vare pannireṇdu mādhangaḷ uḷḷana. chiththirai mudhal nāḷ ēpral padhinaindhām thēdhi vākkil thodangum.",
+        meaning: "The Tamil calendar has twelve solar months from Chithirai to Panguni, with Chithirai beginning around April 15.",
+      },
+      {
+        script: "தமிழ்நாட்டில் திருமண அழைப்பிதழை உறவினர்களுக்கும் நண்பர்களுக்கும் நேரில் சென்று கொடுப்பது வழக்கம். 'நீங்க குடும்பத்தோட வரணும்' என்று வாயால் அன்பாக அழைப்பாங்க.",
+        roman: "thamiṛnāttil thirumaṇa aṛaippidhaṛe uravinargaḷukkum naṇbargaḷukkum nēril sendru koduppadhu vaṛakkam. 'nīnga kudumbaththōda varaṇum' endru vāyāl anbāha aṛaippānga.",
+        meaning: "In Tamil Nadu, wedding invitations are traditionally delivered in person, accompanied by a warm spoken invite: 'You must come with your family.'",
+      },
+    ],
+    glossary: [
+      { script: "மாதம்", roman: "mādham", meaning: "month" },
+      { script: "திருமணம்", roman: "thirumaṇam", meaning: "wedding" },
+      { script: "குடும்பம்", roman: "kudumbam", meaning: "family" },
+    ],
+    references: ["R. E. Asher & E. Annamalai, Colloquial Tamil, Lesson 16 (pp. 221–223)"],
+  },
+  {
+    id: "ta.h.politeness",
+    category: "traditions",
+    region: "Tamil Nadu, Sri Lanka, Singapore & Malaysia",
+    title: "Tamil Dialects & Everyday Politeness",
+    titleScript: "பேச்சுத் தமிழும் பண்பாடும்",
+    titleRoman: "pēchchu thamiṛum paṇpādum",
+    summary: "How Tamil varies gracefully from Chennai to Jaffna, and why everyday Tamil conveys courtesy through verb endings (-ங்க, -ணும், வரட்டுமா?) rather than literal 'please' or 'thank you'.",
+    story: "Asher & Annamalai show that Tamil's warmth lives in respectful suffixes and auspicious leave-taking rather than borrowed phrases.",
+    keyTerm: { script: "வரட்டுமா", roman: "varattumā", meaning: "may I come back? (polite goodbye)" },
+    paragraphs: [
+      {
+        script: "தமிழ்நாட்டில் பேசும் தமிழும் இலங்கையின் யாழ்ப்பாணத்தில் பேசும் தமிழும் எழுத்தில் ஒண்ணா இருந்தாலும் பேச்சில் கொஞ்சம் வித்தியாசமா இருக்கும். யாழ்ப்பாணத் தமிழ் எழுத்துத் தமிழுக்கு நெருக்கமா இருக்கும்.",
+        roman: "thamiṛnāttil pēsum thamiṛum ilangeyin yāṛppāṇaththil pēsum thamiṛum eṛuththil oṇṇā irundhālum pēchchil konjam viththiyāsamā irukkum. yāṛppāṇa thamiṛ eṛuththu thamiṛukku nerukkamā irukkum.",
+        meaning: "Though written Tamil is shared between Tamil Nadu and Jaffna in Sri Lanka, spoken dialects differ gently, with Jaffna Tamil staying closer to literary forms.",
+      },
+      {
+        script: "ஆங்கிலத்தில் 'ப்ளீஸ்', 'தாங்க்ஸ்' என்று அடிக்கடி சொல்வது போல தமிழில் சொல்லாமல், 'வாங்க', 'கொடுங்க', 'வரட்டுமா?' போன்ற மரியாதைச் சொற்களாலும் குரல் தொனியாலும் அன்பையும் பண்பையும் காட்டுவாங்க.",
+        roman: "āngilaththil 'plīs', 'thānks' endru adikkadi solvadhu pōla thamiṛil sollāmal, 'vānga', 'kodunga', 'varattumā?' pōndra mariyādhei sorkaḷālum kural thoniyālum anbeyum paṇbeyum kāttuvānga.",
+        meaning: "Rather than repeating literal 'please' or 'thank you', everyday Tamil expresses warmth through respectful verb endings (-ங்க), tone of voice, and parting phrases like varattumā?.",
+      },
+    ],
+    glossary: [
+      { script: "பண்பாடு", roman: "paṇpādu", meaning: "culture / courtesy" },
+      { script: "வித்தியாசம்", roman: "viththiyāsam", meaning: "difference" },
+    ],
+    references: ["R. E. Asher & E. Annamalai, Colloquial Tamil, Lessons 5 & 12"],
+  },
 ];

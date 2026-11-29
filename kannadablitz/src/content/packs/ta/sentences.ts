@@ -74,4 +74,20 @@ export const TA_SENTENCES: Sentence[] = [
   { id: "ta.s50", tokens: ["நான்", "வந்ததும்", "பஸ்", "வந்தது"], roman: "nān vandhadhum bas vandhadhu", meaning: "The bus came as soon as I arrived", note: "-தும் means 'as soon as' (Kottalam 4.8).", level: 10 },
   { id: "ta.s51", tokens: ["மழை", "நின்றால்", "விளையாட்டு", "தொடரும்"], roman: "maṛe nindrāl viḷayāttu thodarum", meaning: "If the rain stops, the game will continue", note: "-ஆல் on past stem means 'if' (Kottalam 4.11).", level: 11 },
   { id: "ta.s52", tokens: ["பொய்", "சொல்லல்", "தவறு"], roman: "poi sollal thavaru", meaning: "Telling a lie is wrong", note: "Verbal noun suffix -அல் (Kottalam 4.6).", level: 12 },
+
+  // Cross-validated spoken grammar sentences from R. E. Asher & E. Annamalai's "Colloquial Tamil"
+  { id: "ta.s53", tokens: ["நான்தான்", "முருகன்"], roman: "nāndhān murugan", meaning: "I am Murugan (emphatic)", note: "Emphatic -தான் (-dhān) highlights the subject (Colloquial Tamil Ch. 1).", level: 4 },
+  { id: "ta.s54", tokens: ["ஹலோ", "நான்", "முருகன்", "பேசுறேன்"], roman: "halō, nān murugan pēsurēn", meaning: "Hello, this is Murugan speaking", note: "Phone convention uses நான் + name + பேசுறேன் (Ch. 4).", level: 5 },
+  { id: "ta.s55", tokens: ["என்", "பேனாவைக்", "காணோம்"], roman: "en pēnāve kāṇōm", meaning: "My pen is missing / I can't find my pen", note: "காணோம் takes an accusative object (-எ) with no subject (Ch. 5).", level: 6 },
+  { id: "ta.s56", tokens: ["நான்", "நாளைக்கு", "வர", "மாட்டேன்"], roman: "nān nāḷekki vara māttēn", meaning: "I will not come tomorrow", note: "Infinitive + மாட்ட்- + personal ending forms human future negative (Ch. 5).", level: 7 },
+  { id: "ta.s57", tokens: ["நான்", "வெளியே", "போறதில்லை"], roman: "nān veḷiye pōradhille", meaning: "I don't usually go out", note: "Present verbal noun + இல்லை expresses habitual negation (Ch. 5).", level: 7 },
+  { id: "ta.s58", tokens: ["நான்", "தமிழ்", "படிச்சுக்கிட்டிருக்கேன்"], roman: "nān thamiṛ padichchukkittirukkēn", meaning: "I am studying Tamil (right now)", note: "Past participle + கிட்டிரு marks continuous/progressive action (Ch. 8).", level: 8 },
+  { id: "ta.s59", tokens: ["அவன்", "வீட்டுக்குப்", "போயிட்டான்"], roman: "avan vīttukku pōyittān", meaning: "He has already gone home", note: "Past participle + -ட்ட்- (from விடு) marks a completed action (Ch. 8).", level: 8 },
+  { id: "ta.s60", tokens: ["அவன்", "சொல்லாம", "வீட்டுக்குப்", "போனான்"], roman: "avan sollāma vīttukku pōnān", meaning: "He went home without telling anyone", note: "Verb stem + -ஆம means 'without doing' (Ch. 7).", level: 9 },
+  { id: "ta.s61", tokens: ["அதை", "விட", "இது", "நல்லது"], roman: "adhe vida idhu nalladhu", meaning: "This is better than that", note: "Accusative + விட ('than') precedes the item being compared (Ch. 12).", level: 9 },
+  { id: "ta.s62", tokens: ["நீங்க", "போட்டிருக்கிற", "சட்டை", "நல்லா", "இருக்கு"], roman: "nīnga pōttirukkira satte nallā irukku", meaning: "The shirt you are wearing is nice", note: "Relative participle போட்டிருக்கிற precedes the noun it modifies (Ch. 9).", level: 10 },
+  { id: "ta.s63", tokens: ["நாளைக்கு", "மழை", "பெய்யுமாம்"], roman: "nāḷekki maṛe peyyumām", meaning: "They say it will rain tomorrow", note: "Suffix -ஆம் reports secondhand information ('they say') (Ch. 9).", level: 10 },
+  { id: "ta.s64", tokens: ["மழை", "நின்ன", "உடனே", "வெளியே", "போனோம்"], roman: "maṛe ninna odane veḷiye pōnōm", meaning: "As soon as the rain stopped, we went outside", note: "Past relative participle + உடனே means 'as soon as' (Ch. 15).", level: 11 },
+  { id: "ta.s65", tokens: ["நான்", "வர்ற", "வரைக்கும்", "இங்கேயே", "இரு"], roman: "nān varra varekkum ingeyē iru", meaning: "Stay right here until I come", note: "Present relative participle + வரைக்கும் means 'until' (Ch. 15).", level: 11 },
+  { id: "ta.s66", tokens: ["அவன்", "நாளைக்கு", "வர்றேன்னு", "சொன்னான்"], roman: "avan nāḷekki varrēnnu sonnān", meaning: "He said that he would come tomorrow", note: "Quotative -ன்னு links reported speech without shifting tense (Ch. 15).", level: 12 },
 ];

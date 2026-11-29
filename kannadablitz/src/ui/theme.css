@@ -416,8 +416,87 @@ button.pill:active { transform: scale(0.95); }
   box-shadow: 0 4px 0 var(--ink);
 }
 .daily::before { display: none; }
-.daily-inner { position: relative; display: grid; gap: 14px; padding: 22px; grid-template-columns: 1fr; }
-@media (min-width: 600px) { .daily-inner { grid-template-columns: 168px 1fr; align-items: center; } }
+.daily-inner { position: relative; display: grid; gap: 16px; padding: 20px; }
+.daily-lg .daily-inner { padding: 24px; gap: 20px; }
+.daily-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.daily-save {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.72); color: var(--ink-2);
+  font-size: 12px; font-weight: 700; transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+}
+.daily-save:hover { background: #fff; border-color: var(--ink-soft); }
+.daily-save:active { transform: scale(0.96); }
+.daily-save.saved { background: var(--ink); border-color: var(--ink); color: #fff; }
+.daily-body { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 560px) {
+  .daily-body { grid-template-columns: auto 1fr; align-items: center; gap: 20px; }
+}
+.daily-art-btn {
+  border: none; background: none; padding: 0; justify-self: start; border-radius: 18px;
+  transition: transform 0.18s var(--spring);
+}
+.daily-art-btn:hover { transform: translateY(-2px); }
+.daily-art-btn:active { transform: scale(0.97); }
+.daily-main { display: grid; gap: 10px; min-width: 0; }
+.daily-word-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.daily-word-btn {
+  display: grid; gap: 3px; border: none; background: none; padding: 0; text-align: left; min-width: 0;
+}
+.daily-roman {
+  font-size: 14px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.01em;
+}
+.daily-reveal { display: grid; gap: 10px; animation: rise 0.3s var(--ease); }
+.daily-meaning-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.daily-meaning { font-size: clamp(20px, 3vw, 24px); line-height: 1.2; margin: 0; }
+.daily-pos {
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-soft); background: var(--paper-2); padding: 2px 8px; border-radius: 999px;
+}
+.daily-example {
+  display: grid; gap: 3px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.62); border: 1px solid var(--line);
+  border-left: 3px solid var(--terracotta);
+}
+.daily-reveal-btn { justify-self: start; cursor: pointer; transition: transform 0.14s var(--spring), background 0.15s; }
+.daily-reveal-btn:hover { transform: translateY(-1px); }
+.daily-reveal-btn:active { transform: scale(0.97); }
+
+/* ───────────────── Feedback sheet ───────────────── */
+.fb-sheet { display: grid; gap: 16px; }
+.fb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.fb-section { display: grid; gap: 8px; }
+.fb-label { font-size: 13px; font-weight: 800; color: var(--ink-2); }
+.fb-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fb-cat {
+  display: flex; align-items: center; gap: 8px; padding: 11px 13px; border-radius: 14px;
+  border: 1.5px solid var(--line-strong); background: rgba(255, 255, 255, 0.72); color: var(--ink-2);
+  font-size: 13px; font-weight: 700; text-align: left;
+  transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.12s;
+}
+.fb-cat:hover { border-color: var(--ink-soft); background: #fff; }
+.fb-cat:active { transform: scale(0.98); }
+.fb-cat.active {
+  border-color: var(--terracotta); background: var(--terracotta-soft); color: var(--terracotta);
+}
+.fb-textarea {
+  min-height: 112px; font-family: inherit; font-size: 15px; line-height: 1.5;
+  padding: 12px 14px; resize: vertical;
+}
+.fb-privacy {
+  display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px;
+  background: var(--paper-2); color: var(--ink-soft); font-size: 12px; font-weight: 600;
+}
+.fb-privacy .ico { color: var(--leaf); flex-shrink: 0; }
+.fb-status {
+  display: flex; align-items: center; gap: 8px; padding: 10px 13px; border-radius: 12px;
+  font-size: 13px; font-weight: 700;
+}
+.fb-status.ok { background: var(--leaf-soft); color: var(--leaf); }
+.fb-status.err { background: var(--danger-soft); color: var(--danger); }
+.fb-actions { display: flex; gap: 10px; padding-top: 2px; }
 
 /* ───────────────── Art frames ───────────────── */
 .art { border-radius: 18px; overflow: hidden; flex-shrink: 0; background: var(--paper-2); border: 1.5px solid var(--line); }

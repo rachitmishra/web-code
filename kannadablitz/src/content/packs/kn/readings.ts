@@ -55,5 +55,41 @@ export const KN_READINGS: Reading[] = [
       "answer": 0,
       "explanation": "A rain cloud runs across the sky without legs and weeps raindrops without eyes!"
     }
+  },
+  {
+    "id": "kn.r.cow_kapile",
+    "title": "Our Cow Kapile",
+    "titleScript": "ನಮ್ಮ ಹಸು ಕಪಿಲೆ",
+    "script": "ಇದು ನಮ್ಮ ಹಸು. ಇದರ ಹೆಸರು ಕಪಿಲೆ. ಇದರ ಬಣ್ಣ ಕಪ್ಪು. ಬೆಳಿಗ್ಗೆ ಕಾಡಿಗೆ ಹೋಗುತ್ತದೆ. ಅಲ್ಲಿ ಹಸಿರು ಹುಲ್ಲು ಮೇಯುತ್ತದೆ. ಇದು ನಮಗೆ ಹಾಲು ಕೊಡುತ್ತದೆ. ಇದರ ಹಾಲು ತುಂಬಾ ರುಚಿ. ಇದು ತುಂಬಾ ಒಳ್ಳೆಯ ಹಸು.",
+    "meaning": "This is our cow. Its name is Kapile. Its colour is black. In the morning it goes to the forest. There it grazes on green grass. It gives us milk. Its milk is very tasty. It is a very good cow.",
+    "question": {
+      "prompt": "Where does Kapile go in the morning?",
+      "options": [
+        "ಕಾಡಿಗೆ (To the forest)",
+        "ಪೇಟೆಗೆ (To the market)",
+        "ಕೆರೆಗೆ (To the lake)",
+        "ಹಳ್ಳಿಗೆ (To the village)"
+      ],
+      "answer": 0,
+      "explanation": "ಬೆಳಿಗ್ಗೆ ಕಾಡಿಗೆ ಹೋಗುತ್ತದೆ — in the morning she goes to the forest to graze on green grass."
+    }
+  },
+  {
+    "id": "kn.r.thirsty_crow",
+    "title": "The Thirsty Crow",
+    "titleScript": "ಬಾಯಾರಿದ ಕಾಗೆ",
+    "script": "ಒಂದು ಕಾಗೆ ಇತ್ತು. ಒಂದು ದಿನ ಅದಕ್ಕೆ ಬಾಯಾರಿಕೆ ಆಯಿತು. ಅದಕ್ಕೆ ನೀರು ಸಿಗಲಿಲ್ಲ. ಅಲ್ಲಿ ಒಂದು ಕೊಡ ಇತ್ತು. ಆದರೆ ನೀರು ತುಂಬಾ ಕೆಳಗೆ ಇತ್ತು. ಅದರ ಕೊಕ್ಕಿಗೆ ಸಿಗಲಿಲ್ಲ. ಕಾಗೆ ಆಕಡೆ ಈಕಡೆ ನೋಡಿತು. ಅಲ್ಲಿ ಚಿಕ್ಕ ಚಿಕ್ಕ ಕಲ್ಲುಗಳು ಇದ್ದವು. ಅದು ಕಲ್ಲುಗಳನ್ನು ಆರಿಸಿ ಕೊಡದೊಳಗೆ ಹಾಕಿತು. ನೀರು ಮೇಲೆ ಬಂತು. ಕಾಗೆ ನೀರು ಕುಡಿಯಿತು.",
+    "meaning": "There was a crow. One day it felt thirsty. It could not find water. There was a pot nearby, but the water was very low and its beak could not reach it. The crow looked here and there. There were small stones nearby. It gathered the stones and dropped them into the pot. The water rose up, and the crow drank the water.",
+    "question": {
+      "prompt": "How did the crow get the water to rise?",
+      "options": [
+        "ಕೊಡದೊಳಗೆ ಕಲ್ಲುಗಳನ್ನು ಹಾಕಿತು (Dropped stones into the pot)",
+        "ಕೊಡವನ್ನು ಒಡೆಯಿತು (Broke the pot)",
+        "ಮಳೆಗಾಗಿ ಕಾಯಿತು (Waited for rain)",
+        "ಬಾವಿಗೆ ಹಾರಿತು (Flew to a well)"
+      ],
+      "answer": 0,
+      "explanation": "ಕಲ್ಲುಗಳನ್ನು ಆರಿಸಿ ಕೊಡದೊಳಗೆ ಹಾಕಿತು — the clever crow dropped pebbles into the pot until the water rose."
+    }
   }
 ];

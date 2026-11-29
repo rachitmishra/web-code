@@ -18,7 +18,7 @@ const ROWS: Row[] = [
   ["ಅವನು ನನ್ನ ತಮ್ಮ", "avanu nanna tamma", "He is my younger brother", 7],
   ["ಅವಳು ನನ್ನ ಅಕ್ಕ", "avaLu nanna akka", "She is my elder sister", 7],
   ["ಆ ಹುಡುಗ ನಿಮ್ಮ ಮಗನಾ", "aa huDuga nimma maganaa", "Is that boy your son?", 10, "Add -ಆ to make a yes/no question."],
-  ["ಹೌದು ಅವನು ನನ್ನ ಮಗ", "havdu avanu nanna maga", "Yes, he is my son", 10],
+  ["ಹೌದು ಅವನು ನನ್ನ ಮಗ", "haudu avanu nanna maga", "Yes, he is my son", 10],
   // Lessons 4–5: adjectives, location
   ["ನಿಮ್ಮ ಮನೆ ಎಲ್ಲಿ ಇದೆ", "nimma mane elli ide", "Where is your house?", 7, "ಇದೆ means 'is (located)'."],
   ["ಮನೆ ಜಯನಗರದಲ್ಲಿ ಇದೆ", "mane jayanagaradalli ide", "The house is in Jayanagar", 7, "Locative -ಅಲ್ಲಿ = 'in'."],
@@ -30,8 +30,8 @@ const ROWS: Row[] = [
   ["ಮನೆಯ ಮುಂದೆ ತೆಂಗಿನ ಮರ ಇದೆ", "maneya munde tengina mara ide", "There is a coconut tree in front of the house", 9],
   // Lesson 6: dative, numbers, market
   ["ನನಗೆ ಒಂದು ಕಾಫಿ ಬೇಕು", "nanage ondu kaafi beeku", "I want one coffee", 6, "Dative ನನಗೆ ('to me') + ಬೇಕು ('is needed')."],
-  ["ಒಂದು ಕೆಜಿ ಬದನೆಕಾಯಿಗೆ ಎಷ್ಟು", "ondu keji badanekaayige eshTu", "How much for a kilo of brinjals?", 11],
-  ["ಒಂದು ಕೆಜಿಗೆ ಎಂಟು ರೂಪಾಯಿ", "ondu kejige enTu ruupaayi", "Eight rupees per kilo", 11],
+  ["ಒಂದು ಕೆಜಿ ಬದನೆಕಾಯಿಗೆ ಎಷ್ಟು", "ondu keji badanekaayige eShTu", "How much for a kilo of brinjals?", 11],
+  ["ಒಂದು ಕೆಜಿಗೆ ಎಂಟು ರೂಪಾಯಿ", "ondu kejige eNTu ruupaayi", "Eight rupees per kilo", 11],
   ["ನಿಮ್ಮ ಅಂಗಡಿಯಲ್ಲಿ ಬೆಲೆ ಜಾಸ್ತಿ", "nimma angaDiyalli bele jaasti", "Prices are high in your shop", 11],
   ["ಈಗ ಹಬ್ಬದ ಸೀಸನ್", "iiga habbada siisan", "It is festival season now", 11],
   ["ಎರಡು ಕಂತೆ ಕೊತ್ತುಂಬರಿ ಸೊಪ್ಪು ಕೊಡಿ", "eraDu kante kottumbari soppu koDi", "Give me two bunches of coriander", 11],
@@ -39,7 +39,7 @@ const ROWS: Row[] = [
   ["ಇವತ್ತು ಮಂಗಳವಾರ", "ivattu mangaLavaara", "Today is Tuesday", 14],
   ["ನಾಳೆ ರಜ", "naaLe raja", "Tomorrow is a holiday", 14],
   ["ಈಗ ಹತ್ತು ಗಂಟೆ", "iiga hattu gaNTe", "It is ten o'clock now", 14],
-  ["ನನಗೆ ಕೆಂಪು ಬಣ್ಣ ಇಷ್ಟ", "nanage kempu baNNa ishTa", "I like the colour red", 16, "ಇಷ್ಟ also takes the dative subject."],
+  ["ನನಗೆ ಕೆಂಪು ಬಣ್ಣ ಇಷ್ಟ", "nanage kempu baNNa iShTa", "I like the colour red", 16, "ಇಷ್ಟ also takes the dative subject."],
   ["ನನಗೆ ಕನ್ನಡ ಗೊತ್ತು", "nanage kannaDa gottu", "I know Kannada", 15],
   ["ನನಗೆ ಸಕ್ಕರೆ ಬೇಡ", "nanage sakkare beeDa", "I don't want sugar", 11],
   ["ಅವನಿಗೆ ಹಾಲು ಸಾಕು", "avanige haalu saaku", "Milk is enough for him", 15],
@@ -81,6 +81,21 @@ const ROWS: Row[] = [
   ["ಸಮಯ ಇದ್ದಿದ್ದರೆ ನಾನು ಬರುತ್ತಿದ್ದೆ", "samaya iddiddare naanu baruttidde", "If I had had time I would have come", 20, "Unfulfilled conditional (Lesson 21)."],
   ["ಕರ್ನಾಟಕದಲ್ಲಿ ಅನೇಕ ನದಿಗಳು ಇವೆ", "karnaaTakadalli aneeka nadigaLu ive", "There are many rivers in Karnataka", 19],
   ["ಕನ್ನಡಕ್ಕೆ ಎರಡು ಸಾವಿರ ವರ್ಷಗಳ ಇತಿಹಾಸ ಇದೆ", "kannaDakke eraDu saavira varShagaLa itihaasa ide", "Kannada has a two-thousand-year history", 20],
+  // Spoken Kannada (Part 01, Kannada Sahitya Parishattu) — Lessons 1–14
+  ["ಈ ಚಿಕ್ಕ ಪುಸ್ತಕ ನನ್ನದು", "ii cikka pustaka nannadu", "This small book is mine", 6, "Possessive pronoun ನನ್ನದು ('mine') stands alone as predicate (Spoken Kannada L3)."],
+  ["ನಿಮ್ಮ ಮನೆಗೆ ಬಾಡಿಗೆ ಎಷ್ಟು", "nimma manege baaDige eShTu", "What is the rent for your house?", 7, "Dative ಮನೆಗೆ = 'for the house' (Spoken Kannada L4)."],
+  ["ನಮ್ಮ ಅಂಗಡಿಗೆ ಮಂಗಳವಾರ ರಜೆ", "namma angaDige mangaLavaara raje", "Tuesday is a holiday for our shop", 11, "Everyday shop-hours pattern (Spoken Kannada L5)."],
+  ["ಇವತ್ತು ಹತ್ತನೆಯ ತಾರೀಖು", "ivattu hattaneya taariikhu", "Today is the tenth", 14, "Ordinal suffix -ಅನೆಯ (-aneya) forms dates (Spoken Kannada L5)."],
+  ["ಅವಳು ನನಗಿಂತ ಚಿಕ್ಕವಳು", "avaLu nanaginta cikkavaLu", "She is younger than me", 15, "Comparative -ಇಂತ with feminine noun ಚಿಕ್ಕವಳು (Spoken Kannada L6)."],
+  ["ಈ ಊರಿನಲ್ಲಿ ಒಳ್ಳೆಯ ಹೋಟೆಲ್ ಯಾವುದು", "ii uurinalli oLLeya hooTel yaavudu", "Which is a good hotel in this town?", 12, "Locative ಊರಿನಲ್ಲಿ = 'in the town' (Spoken Kannada L5)."],
+  ["ನಮ್ಮ ತೋಟದಲ್ಲಿ ತೆಂಗಿನ ಮರಗಳು ಬೇಕಾದಷ್ಟಿವೆ", "namma tooTadalli tengina maragaLu beekaadaShTive", "There are plenty of coconut trees in our farm", 16, "ಬೇಕಾದಷ್ಟು + ಇವೆ = 'there are plenty' (Spoken Kannada L7)."],
+  ["ನಾಳೆ ಬೆಳಿಗ್ಗೆ ನೀವು ಮನೆಯಲ್ಲಿ ಇರ್ತೀರಾ", "naaLe beLigge niivu maneyalli irtiiraa", "Will you be at home tomorrow morning?", 14, "Future of ಇರು: ಇರ್ತೀರಾ (will you be?) (Spoken Kannada L8)."],
+  ["ನಿನ್ನೆ ನೀವು ಮನೆಯಲ್ಲಿ ಇದ್ರಾ", "ninne niivu maneyalli idraa", "Were you at home yesterday?", 14, "Spoken past of ಇರು: ಇದ್ರಾ (were you?) (Spoken Kannada L9)."],
+  ["ಬೇಸಿಗೆಯಲ್ಲಿ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಜಾಸ್ತಿ ಸೆಕೆ ಇರಲ್ಲ", "beesigeyalli bengaLuurinalli jaasti sekhe iralla", "It won't be too hot in Bengaluru in summer", 16, "Negative habitual/future of ಇರು: ಇರಲ್ಲ (Spoken Kannada L10)."],
+  ["ನಾನು ದಿನಾ ಬೆಳಿಗ್ಗೆ ಒಂದು ಮೈಲಿ ನಡೀತೀನಿ", "naanu dinaa beLigge ondu maili naDiitiini", "I walk a mile every morning", 14, "Spoken habitual present-future ನಡೀತೀನಿ (Spoken Kannada L11)."],
+  ["ನಾಳೆ ಪರೀಕ್ಷೆ ಇದೆ ಆದ್ದರಿಂದ ಇವತ್ತು ಆಡಲ್ಲ", "naaLe pariikShe ide aaddarinda ivattu aaDalla", "There is an exam tomorrow, so I won't play today", 15, "Connector ಆದ್ದರಿಂದ ('therefore') + negative verb ಆಡಲ್ಲ (Spoken Kannada L12)."],
+  ["ನಾವು ಬೆಳಿಗ್ಗೆ ಐದು ಗಂಟೆಗೆ ಹೊರಟ್ವಿ", "naavu beLigge aidu gaNTege horaTvi", "We started at five in the morning", 14, "Spoken past tense of ಹೊರಡು (to set out) (Spoken Kannada L13)."],
+  ["ನಾನು ಔಷಧಿ ತಗೊಳ್ಳಲಿಲ್ಲ", "naanu auShadhi tagoLLalilla", "I did not take medicine", 17, "Past negative -ಅಲಿಲ್ಲ with spoken verb ತಗೊಳ್ಳು (Spoken Kannada L14)."],
 ];
 
 export const KN_SENTENCES: Sentence[] = ROWS.map(([script, roman, meaning, level, note], i) => ({

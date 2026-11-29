@@ -23,6 +23,7 @@ export type AnalyticsEvent =
   | "scenario_complete"
   | "heritage_open"
   | "theme_change"
+  | "pack_download"
   | "feedback_sent";
 
 export type AnalyticsParams = Record<string, string | number | boolean>;

@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { exampleFor } from "../engine/exercises";
+import { TOPIC_LABEL } from "../engine/curriculum";
 import { dayKey } from "../engine/date";
+import { exampleFor } from "../engine/exercises";
 import { useEngine } from "../engine/store";
 import { Icon } from "../ui/Icon";
 import { Art, DebugLabel, Native, SpeakButton, useMeaningMode } from "../ui/kit";
 
 /** The daily word: native script first, meaning revealed on tap (or always shown per settings). */
 export function DailyWordCard({ large = false }: { large?: boolean }) {
-  const { dailyWord: v, progress, revealDaily, saveWord, ix, answer } = useEngine();
+  const { dailyWord: v, state, progress, revealDaily, saveWord, ix, answer } = useEngine();
   const meaningMode = useMeaningMode();
   const today = dayKey();
   const already = progress.dailyWord.day === today && progress.dailyWord.revealed;
@@ -15,6 +16,7 @@ export function DailyWordCard({ large = false }: { large?: boolean }) {
   const saved = progress.saved.includes(v.id);
   const ex = exampleFor(ix, v);
   const showMeaning = meaningMode === "always" || open;
+  const topicLabel = TOPIC_LABEL[v.topic] ?? v.topic;
 
   const reveal = () => {
     if (showMeaning) return;
@@ -27,39 +29,82 @@ export function DailyWordCard({ large = false }: { large?: boolean }) {
   };
 
   return (
-    <section className="daily" aria-label="Word of the day">
+    <section className={`daily ${large ? "daily-lg" : ""}`} aria-label="Word of the day">
       <DebugLabel name="DailyWordCard" />
       <div className="daily-inner">
-        <button type="button" onClick={reveal} style={{ border: "none", background: "none", padding: 0, justifySelf: "center" }} aria-label="Reveal meaning">
-          <Art vocab={v} size={large ? 200 : 160} />
-        </button>
-        <div className="stack" style={{ gap: 8 }}>
-          <div className="row between">
+        <div className="daily-head">
+          <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
             <span className="eyebrow">Word of the day</span>
+            <span className="tag">{topicLabel}</span>
           </div>
-          <button type="button" onClick={reveal} style={{ border: "none", background: "none", padding: 0, textAlign: "left" }} aria-expanded={showMeaning}>
-            <Native as="div" size={v.script.length > 8 ? 44 : large ? 72 : 58} style={{ lineHeight: 1.1 }}>{v.script}</Native>
+          <div className="row" style={{ gap: 6 }}>
+            <span className={`tag ${already ? "leaf" : "saffron"}`}>
+              {already ? "✓ +5 XP" : "+5 XP"}
+            </span>
+            <button
+              type="button"
+              className={`daily-save ${saved ? "saved" : ""}`}
+              onClick={() => saveWord(v.id)}
+              aria-pressed={saved}
+              aria-label={saved ? "Remove from saved words" : "Save word"}
+              title={saved ? "Saved" : "Save word"}
+            >
+              <Icon name="bookmark" filled={saved} />
+              <span>{saved ? "Saved" : "Save"}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="daily-body">
+          <button
+            type="button"
+            className="daily-art-btn"
+            onClick={reveal}
+            aria-label="Reveal meaning"
+          >
+            <Art vocab={v} size={large ? 156 : 116} />
           </button>
-          {showMeaning ? (
-            <div className="reveal-body" style={{ gap: 4 }}>
-              <h2>{v.meaning}</h2>
-              {ex && (
-                <div className="example">
-                  <Native as="div">{ex.script}</Native>
-                  <span className="muted" style={{ fontSize: 13 }}>{ex.meaning}</span>
-                </div>
-              )}
+
+          <div className="daily-main">
+            <div className="daily-word-row">
+              <button
+                type="button"
+                className="daily-word-btn"
+                onClick={reveal}
+                aria-expanded={showMeaning}
+              >
+                <Native
+                  as="div"
+                  size={v.script.length > 9 ? (large ? 40 : 32) : large ? 54 : 42}
+                  style={{ lineHeight: 1.15 }}
+                >
+                  {v.script}
+                </Native>
+                {state.settings.showRoman && v.roman && (
+                  <span className="daily-roman">{v.roman}</span>
+                )}
+              </button>
+              <SpeakButton text={v.script} roman={v.roman} />
             </div>
-          ) : (
-            <button type="button" className="reveal-hint" onClick={reveal} style={{ alignSelf: "flex-start", background: "none" }}>
-              <Icon name="hand" /> Tap to reveal
-            </button>
-          )}
-          <div className="row" style={{ gap: 8, marginTop: 4 }}>
-            <SpeakButton text={v.script} roman={v.roman} />
-            <button type="button" className={`btn sm ${saved ? "ink" : ""}`} onClick={() => saveWord(v.id)} aria-pressed={saved}>
-              <Icon name="bookmark" filled={saved} /> {saved ? "Saved" : "Save to collection"}
-            </button>
+
+            {showMeaning ? (
+              <div className="daily-reveal">
+                <div className="daily-meaning-row">
+                  <h2 className="daily-meaning">{v.meaning}</h2>
+                  {v.pos && <span className="daily-pos">{v.pos}</span>}
+                </div>
+                {ex && (
+                  <div className="daily-example">
+                    <Native as="div" size={18}>{ex.script}</Native>
+                    <span className="muted" style={{ fontSize: 13 }}>{ex.meaning}</span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button type="button" className="reveal-hint daily-reveal-btn" onClick={reveal}>
+                <Icon name="hand" /> Tap to reveal meaning
+              </button>
+            )}
           </div>
         </div>
       </div>
