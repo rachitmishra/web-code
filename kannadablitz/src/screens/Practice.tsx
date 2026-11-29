@@ -9,7 +9,7 @@ import type { Exercise } from "../engine/types";
 import { Flashcard } from "../exercises/Cards";
 import { TraceBoard } from "../exercises/Trace";
 import { Icon } from "../ui/Icon";
-import { Bar, Empty, Native } from "../ui/kit";
+import { Bar, Empty, Native, RichNativeText } from "../ui/kit";
 import { useSayScript } from "../ui/phonetic";
 
 export function PracticeHub() {
@@ -80,7 +80,7 @@ export function PracticeHub() {
             <div className="stack">
               <Native size={64}>{letter.script}</Native>
               <h3>{letter.roman}</h3>
-              <p className="muted">{letter.hint}</p>
+              <div className="muted"><RichNativeText text={letter.hint} size={18} /></div>
               <span className="tag sky" style={{ alignSelf: "flex-start" }}>{letter.kind} · {letter.group}</span>
               <p className="muted" style={{ fontSize: 13 }}>Trace over the dotted guide, starting at the red dot. Use “Compare” to overlay the model letter on your drawing.</p>
             </div>

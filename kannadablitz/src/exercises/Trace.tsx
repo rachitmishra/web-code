@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useEngine } from "../engine/store";
 import { Icon } from "../ui/Icon";
-import { SpeakButton } from "../ui/kit";
+import { Native, RichNativeText, SpeakButton } from "../ui/kit";
 import type { ExerciseProps } from "./types";
 
 const GRID = 64;
@@ -569,11 +569,10 @@ export function TraceExercise({ ex, onAnswer, locked }: ExerciseProps) {
   const l = ex.letter!;
   return (
     <div>
-      <div className="row between" style={{ marginBottom: showTip || l.kind === "combo" ? 10 : 18, alignItems: "center" }}>
+      <div className="row between" style={{ marginBottom: showTip || l.kind === "combo" || l.kind === "conjunct" ? 10 : 18, alignItems: "center" }}>
         <p className="prompt" style={{ marginBottom: 0 }}>
           {ex.freehand ? "Now write it from memory" : l.kind === "combo" ? "Trace the combination" : "Trace the letter"}{" "}
-          <span className="native" style={{ color: "var(--terracotta)" }}>{l.script}</span>{" "}
-          <span className="roman" style={{ fontSize: 16 }}>({l.roman})</span>
+          <Native style={{ color: "var(--terracotta)" }}>{l.script}</Native>
         </p>
         {pack.config.writingTip && (
           <button
@@ -589,8 +588,10 @@ export function TraceExercise({ ex, onAnswer, locked }: ExerciseProps) {
           </button>
         )}
       </div>
-      {l.kind === "combo" && l.hint && (
-        <p className="muted" style={{ fontSize: 13.5, fontWeight: 700, marginBottom: 12 }}>{l.hint}</p>
+      {(l.kind === "combo" || l.kind === "conjunct") && l.hint && (
+        <div className="muted" style={{ fontSize: 14, fontWeight: 700, marginBottom: 14 }}>
+          <RichNativeText text={l.hint} size={18} />
+        </div>
       )}
       {showTip && pack.config.writingTip && (
         <p className="trace-tip-box">{pack.config.writingTip}</p>

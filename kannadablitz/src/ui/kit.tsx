@@ -37,6 +37,39 @@ export function Native({ children, size, className = "", as: Tag = "span", style
   );
 }
 
+/**
+ * Render mixed English + native-script hint text (e.g. "<consonant> + <vowel> = <combo> — <word> (<meaning>)")
+ * so every native syllable/word gets pronunciation on top (data-say) and
+ * parenthesised example meanings render below the word (data-meaning), both controlled by Settings.
+ */
+export function RichNativeText({ text, size }: { text: string; size?: number }) {
+  // Match either "<native word> (<english meaning>)" or standalone native script runs (Kannada / Tamil / Devanagari).
+  const re = /([\u0B80-\u0BFF\u0C80-\u0CFF\u0900-\u097F]+)\s*\(([^)]+)\)|([\u0B80-\u0BFF\u0C80-\u0CFF\u0900-\u097F]+)/g;
+  const parts: ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(<span key={`t${k++}`}>{text.slice(last, m.index)}</span>);
+    if (m[1] && m[2]) {
+      parts.push(
+        <Native key={`n${k++}`} size={size} meaning={m[2].trim()}>
+          {m[1]}
+        </Native>,
+      );
+    } else if (m[3]) {
+      parts.push(
+        <Native key={`n${k++}`} size={size}>
+          {m[3]}
+        </Native>,
+      );
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(<span key={`t${k++}`}>{text.slice(last)}</span>);
+  return <span className="rich-native">{parts}</span>;
+}
+
 /** Resolve a native-script token's English meaning from pack vocabulary (exact or longest root prefix). */
 export function lookupWordMeaning(token: string, vocab: VocabEntry[]): string | undefined {
   const clean = token.replace(/[.,!?;:"'()—–-]+/g, "").trim();

@@ -138,6 +138,7 @@ span.native[data-say], span.native[data-meaning] { display: inline-flex; flex-di
 
 /* Tap-to-peek word meaning (dotted underline + compact popover) */
 .native-words { display: inline-flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; }
+.rich-native { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; line-height: 1.4; }
 .word-peek-wrap { position: relative; display: inline-flex; align-items: flex-end; }
 .word-peek, .word-peek-plain {
   display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left;
