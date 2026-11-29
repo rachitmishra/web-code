@@ -4,7 +4,18 @@ export interface ShareImageOptions {
   filename: string;
   title: string;
   text: string;
+  url?: string;
   backgroundColor?: string;
+}
+
+const DEFAULT_SHARE_URL = "https://kannadablitz.web.app";
+
+function resolveShareUrl(customUrl?: string): string {
+  if (customUrl) return customUrl;
+  if (typeof window !== "undefined" && /^https?:\/\//.test(window.location.origin) && !/localhost|127\.0\.0\.1/.test(window.location.origin)) {
+    return window.location.origin;
+  }
+  return DEFAULT_SHARE_URL;
 }
 
 export interface ShareImageResult {
@@ -60,6 +71,8 @@ export async function shareElementAsImage(
 
     const safeName = opts.filename.endsWith(".png") ? opts.filename : `${opts.filename}.png`;
     const file = new File([blob], safeName, { type: "image/png" });
+    const shareUrl = resolveShareUrl(opts.url);
+    const fullText = `${opts.text}\n${shareUrl}`;
 
     if (
       typeof navigator !== "undefined" &&
@@ -71,18 +84,24 @@ export async function shareElementAsImage(
         await navigator.share({
           files: [file],
           title: opts.title,
-          text: opts.text,
+          text: fullText,
+          url: shareUrl,
         });
         return { ok: true, mode: "shared" };
       } catch (err) {
         if (err instanceof Error && err.name === "AbortError") {
           return { ok: true, mode: "cancelled" };
         }
-        // Fall through to PNG download if native file share fails
+        // Fall through to PNG download + clipboard copy if native file share fails
       }
     }
 
     triggerDownload(blob, safeName);
+    try {
+      await navigator.clipboard?.writeText(fullText);
+    } catch {
+      /* clipboard optional */
+    }
     return { ok: true, mode: "downloaded" };
   } catch (err) {
     return {
