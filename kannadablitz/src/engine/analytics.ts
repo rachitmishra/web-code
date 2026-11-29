@@ -24,6 +24,7 @@ export type AnalyticsEvent =
   | "heritage_open"
   | "theme_change"
   | "pack_download"
+  | "share_image"
   | "feedback_sent";
 
 export type AnalyticsParams = Record<string, string | number | boolean>;

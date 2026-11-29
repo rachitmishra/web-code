@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { go } from "../app/router";
 import { trackEvent } from "../engine/analytics";
+import { shareElementAsImage } from "../engine/shareImage";
 import { comboTracePlans, materializeAll, revisionPlans, sentencePracticePlans, wordQuizPlans, wordSwipePlans } from "../engine/exercises";
 import { dueWords, findSublevel, starsFor, sublevelState, weakWords } from "../engine/progress";
 import { seeded, shuffle } from "../engine/rng";
@@ -325,22 +326,49 @@ export function SessionScreen({ id }: { id: string }) {
 }
 
 function Results({ plan, total, mistakes, xp, ms }: { plan: Plan; total: number; mistakes: number; xp: number; ms: number }) {
-  const { curriculum, ix } = useEngine();
+  const { curriculum, ix, pack, state } = useEngine();
+  const [shareState, setShareState] = useState<"idle" | "busy" | "shared" | "downloaded">("idle");
+  const cardRef = useRef<HTMLDivElement>(null);
   const stars = starsFor(total, mistakes);
   const acc = total ? Math.round(((total - mistakes) / total) * 100) : 100;
   const sub = plan.sublevelId ? findSublevel(curriculum, plan.sublevelId) : undefined;
   const words = [...new Set(plan.exercises.flatMap((e) => (e.vocab ? [e.vocab.id] : e.pairs?.map((p) => p.id) ?? [])))].slice(0, 8);
+  const brand = pack.config.brand ?? pack.config.name;
+  const headline = plan.kind === "sublevel" ? (stars === 3 ? "Flawless!" : "Sublevel complete") : plan.recovery ? "Life restored" : "Revision done";
+
+  const shareSession = async () => {
+    setShareState("busy");
+    const res = await shareElementAsImage(cardRef.current, {
+      filename: `${pack.config.id}-session-${plan.sublevelId ?? plan.kind}.png`,
+      title: `${headline} · ${brand}`,
+      text: `I completed "${plan.title}" with ${acc}% accuracy and +${xp} XP on ${brand}!`,
+    });
+    if (res.ok && (res.mode === "shared" || res.mode === "downloaded")) {
+      trackEvent("share_image", { kind: "session", packId: pack.config.id });
+      setShareState(res.mode);
+      setTimeout(() => setShareState("idle"), 2200);
+    } else {
+      setShareState("idle");
+    }
+  };
+
   return (
     <div className="stack lg anim-rise" style={{ alignItems: "center", textAlign: "center" }}>
       <DebugLabel name="SessionResults" />
-      <span className="eyebrow">{plan.title}</span>
-      <h1>{plan.kind === "sublevel" ? (stars === 3 ? "Flawless!" : "Sublevel complete") : plan.recovery ? "Life restored" : "Revision done"}</h1>
-      {plan.kind === "sublevel" && <Stars n={stars} className="trace-score" />}
-      <div className="grid four" style={{ width: "100%" }}>
-        <div className="card stat"><b>{acc}%</b><span>First-try accuracy</span></div>
-        <div className="card stat"><b>+{xp}</b><span>XP from answers</span></div>
-        <div className="card stat"><b>{Math.max(1, Math.round(ms / 60000))}m</b><span>Time</span></div>
-        <div className="card stat"><b>{total}</b><span>Questions</span></div>
+      <div ref={cardRef} className="share-capture" style={{ width: "100%", justifyItems: "center" }}>
+        <span className="eyebrow">{plan.title}</span>
+        <h1 style={{ margin: 0 }}>{headline}</h1>
+        {plan.kind === "sublevel" && <Stars n={stars} className="trace-score" />}
+        <div className="grid four" style={{ width: "100%" }}>
+          <div className="card stat"><b>{acc}%</b><span>First-try accuracy</span></div>
+          <div className="card stat"><b>+{xp}</b><span>XP from answers</span></div>
+          <div className="card stat"><b>{Math.max(1, Math.round(ms / 60000))}m</b><span>Time</span></div>
+          <div className="card stat"><b>{total}</b><span>Questions</span></div>
+        </div>
+        <div className="share-brand" style={{ width: "100%" }}>
+          <span>{brand} · {pack.config.nativeName}</span>
+          <span>{state.learner.name} · kannadablitz.web.app</span>
+        </div>
       </div>
       {words.length > 0 && (
         <div className="card" style={{ width: "100%", textAlign: "left" }}>
@@ -350,7 +378,11 @@ function Results({ plan, total, mistakes, xp, ms }: { plan: Plan; total: number;
           </div>
         </div>
       )}
-      <div className="row" style={{ width: "100%" }}>
+      <div className="row wrap" style={{ width: "100%", gap: 10 }}>
+        <button type="button" className="btn block" disabled={shareState === "busy"} onClick={() => void shareSession()}>
+          <Icon name={shareState === "shared" || shareState === "downloaded" ? "check" : "share"} />{" "}
+          {shareState === "busy" ? "Preparing…" : shareState === "shared" ? "Shared!" : shareState === "downloaded" ? "Saved PNG!" : "Share image"}
+        </button>
         {sub && <button type="button" className="btn block" onClick={() => go({ name: "sublevel", id: sub.id })}><Icon name="refresh" /> Again</button>}
         <button type="button" className="btn primary lg block" onClick={() => go(sub ? { name: "level", level: sub.levelNumber } : { name: "practice" })}>
           Continue <Icon name="arrowRight" />

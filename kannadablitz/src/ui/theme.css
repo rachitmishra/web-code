@@ -504,6 +504,23 @@ button.pill:active { transform: scale(0.95); }
 .fb-status.err { background: var(--danger-soft); color: var(--danger); }
 .fb-actions { display: flex; gap: 10px; padding-top: 2px; }
 
+/* ───────────────── Shareable social image card wrapper ───────────────── */
+.share-capture {
+  padding: 20px; border-radius: 22px; background: var(--paper);
+  border: 1.5px solid var(--line); display: grid; gap: 14px;
+}
+.share-brand {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 10px; border-top: 1px dashed var(--line-strong);
+  font-size: 11.5px; font-weight: 800; color: var(--ink-soft); letter-spacing: 0.02em;
+}
+.stamp-btn {
+  border: none; background: none; padding: 0; cursor: pointer;
+  border-radius: 16px; transition: transform 0.14s var(--spring);
+}
+.stamp-btn:hover { transform: translateY(-2px); }
+.stamp-btn:active { transform: scale(0.96); }
+
 /* ───────────────── Art frames ───────────────── */
 .art { border-radius: 18px; overflow: hidden; flex-shrink: 0; background: var(--paper-2); border: 1.5px solid var(--line); }
 .art svg, .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
