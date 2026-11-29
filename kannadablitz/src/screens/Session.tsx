@@ -12,7 +12,18 @@ import { Icon } from "../ui/Icon";
 import { Bar, DebugLabel, Hearts, Modal, Native, SpeakButton, Stars } from "../ui/kit";
 import { MascotAvatar, pickMascotLine } from "../ui/Mascot";
 
-const PRAISE = ["Nicely done", "Exactly right", "Lovely", "Spot on", "You've got it", "Well read"];
+const PRAISE = [
+  "Nicely done",
+  "Exactly right",
+  "Lovely",
+  "Spot on",
+  "You've got it",
+  "Well read",
+  "Sharp!",
+  "Brilliant",
+  "Great work",
+  "Nailed it",
+];
 
 interface Plan { title: string; exercises: Exercise[]; kind: "sublevel" | "revision" | "practice"; sublevelId?: string; recovery?: boolean }
 
@@ -93,6 +104,7 @@ export function SessionScreen({ id }: { id: string }) {
   // The plan is frozen per mount; the screen is keyed by session id in App.
   const [queue, setQueue] = useState<Exercise[]>(() => plan?.exercises ?? []);
   const [idx, setIdx] = useState(0);
+  const [turnCount, setTurnCount] = useState(0);
   const [answer, setAnswer] = useState<AnswerInfo | null>(null);
   const [firstTryMistakes, setFirstTryMistakes] = useState(0);
   const [retried, setRetried] = useState<Set<string>>(new Set());
@@ -153,6 +165,7 @@ export function SessionScreen({ id }: { id: string }) {
     }
     // Teaching cards advance straight away; everything else shows feedback.
     if (ex.teaching && !a.selfGraded) return advance();
+    setTurnCount((n) => n + 1);
     setAnswer(a);
     const livesLeft = state.lives.count - (!a.correct && !practice && !ex.teaching ? 1 : 0);
     if (!a.correct && !practice && state.settings.livesEnabled && livesLeft <= 0) setTimeout(() => setOutOfLives(true), 600);
@@ -224,20 +237,19 @@ export function SessionScreen({ id }: { id: string }) {
                 )}
                 <div className="feedback-title">
                   <h3>
-                    {answer.correct ? PRAISE[idx % PRAISE.length]
+                    {answer.correct ? PRAISE[turnCount % PRAISE.length]
                       : answer.selfGraded ? "We'll bring this back soon"
                       : ex.type === "letter_trace" ? "Keep practising that shape"
                       : answer.mistakes ? `Done · ${answer.mistakes} mix-up${answer.mistakes > 1 ? "s" : ""}`
                       : "Not quite"}
                   </h3>
                   {pack.mascot && (() => {
-                    const ml = pickMascotLine(pack.mascot.lines, answer.correct ? "correct" : "wrong", idx);
+                    const ml = pickMascotLine(pack.mascot.lines, answer.correct ? "correct" : "wrong", turnCount);
                     if (!ml) return null;
                     return (
-                      <span className="feedback-mascot-line">
-                        <Native size={14} say={false}>{ml.script}</Native>
-                        <span className="feedback-mascot-meaning">{ml.meaning}</span>
-                      </span>
+                      <div className="feedback-mascot-line">
+                        <Native size={15} meaning={ml.meaning}>{ml.script}</Native>
+                      </div>
                     );
                   })()}
                 </div>

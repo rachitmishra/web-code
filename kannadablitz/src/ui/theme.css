@@ -122,7 +122,13 @@ img { max-width: 100%; }
   font-family: var(--font-ui); font-size: max(11px, min(0.36em, 15px)); font-weight: 600; font-style: normal;
   letter-spacing: 0.02em; line-height: 1.2; color: var(--ink-soft); white-space: normal; text-shadow: none;
 }
-span.native[data-say] { display: inline-flex; flex-direction: column; align-items: flex-start; vertical-align: bottom; }
+span.native[data-say], span.native[data-meaning] { display: inline-flex; flex-direction: column; align-items: flex-start; vertical-align: bottom; }
+.native[data-meaning]::after {
+  content: attr(data-meaning); display: block; margin-top: 0.16em; text-align: left;
+  font-family: var(--font-ui); font-size: 12px; font-weight: 600; line-height: 1.25;
+  color: var(--ink-soft); letter-spacing: 0;
+}
+.card.ink .native[data-meaning]::after { color: inherit; opacity: 0.78; }
 .chip[data-say] { flex-direction: column; align-items: flex-start; gap: 0; border-radius: 14px; line-height: 1.15; }
 .chip[data-say]::before { font-size: 11px; }
 .word-tile[data-say] { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }

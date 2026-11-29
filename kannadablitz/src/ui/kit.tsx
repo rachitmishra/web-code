@@ -8,19 +8,30 @@ import { useSayScript } from "./phonetic";
 import { Motif } from "./Motif";
 
 /** Native-script text. Always rendered with the pack font + language tag. */
-export function Native({ children, size, className = "", as: Tag = "span", style, say = true }: {
+export function Native({ children, size, className = "", as: Tag = "span", style, say = true, meaning }: {
   children: ReactNode; size?: number; className?: string; as?: "span" | "div" | "p" | "h1" | "h2" | "h3"; style?: CSSProperties;
-  /** Show the English pronunciation under the text (drawn by CSS from data-say). */
+  /** Show the pronunciation on top of the text (drawn by CSS from data-say, controlled by Settings). */
   say?: boolean;
+  /** Optional English meaning shown below the text (drawn by CSS from data-meaning, controlled by Settings). */
+  meaning?: string;
 }) {
   const { pack } = useEngine();
   const sayScript = useSayScript();
-  // Every native word carries its phonetics. Drawn as CSS generated content so the
-  // element's text stays the pure native word (copy/paste, matching, tests).
+  const meaningMode = useMeaningMode();
+  // Every native word carries its phonetics on top (data-say) and optional meaning below (data-meaning).
+  // Drawn as CSS generated content so the element's text stays pure native script (copy/paste, tests).
   const said = typeof children === "string" ? sayScript(children) : undefined;
+  const shownMeaning = meaning && meaningMode !== "off" ? meaning : undefined;
   return (
-    <Tag className={`native ${className}`} lang={pack.config.id} dir={pack.config.direction} style={{ fontSize: size, ...style }}
-      data-say={say ? said : undefined} title={said && !say ? `say ${said}` : undefined}>
+    <Tag
+      className={`native ${className}`}
+      lang={pack.config.id}
+      dir={pack.config.direction}
+      style={{ fontSize: size, ...style }}
+      data-say={say ? said : undefined}
+      data-meaning={shownMeaning}
+      title={said && !say ? `say ${said}` : undefined}
+    >
       {children}
     </Tag>
   );

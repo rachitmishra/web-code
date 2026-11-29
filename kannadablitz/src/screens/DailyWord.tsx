@@ -80,7 +80,7 @@ export function DailyWordCard({ large = false }: { large?: boolean }) {
                 >
                   {v.script}
                 </Native>
-                {state.settings.showRoman && v.roman && (
+                {!state.settings.showPhonetics && state.settings.showRoman && v.roman && (
                   <span className="daily-roman">{v.roman}</span>
                 )}
               </button>
