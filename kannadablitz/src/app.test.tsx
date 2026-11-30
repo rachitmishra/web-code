@@ -56,6 +56,7 @@ describe("app shell", () => {
     ["#/practice/flashcards", /word deck/i],
     ["#/practice/fast", /fast match/i],
     ["#/practice/forge", /letter & vowel swipe/i],
+    ["#/practice/trace-forge", /trace & detect words/i],
     ["#/practice/revision", /keep words from fading/i],
     ["#/discover", /phrasebook/i],
     ["#/discover/daily", /your collection/i],
@@ -248,6 +249,26 @@ describe("exercise renderers", () => {
     fireEvent.click(hintBtn);
     // Live detector should show detected letter/vowel counts & word suggestions
     expect(screen.getByLabelText(/detected letters and vowels/i)).toBeInTheDocument();
+  });
+
+  it("trace forge practice game: traces consonants, attaches vowels, and detects words", async () => {
+    await onboard();
+    await nav("#/practice/trace-forge");
+    expect(await screen.findByRole("heading", { name: /trace & detect words/i })).toBeInTheDocument();
+
+    // Pick a consonant via '+' and attach a vowel, verifying live fused breakdown appears
+    const consonantGroup = screen.getByRole("group", { name: /consonant letters/i });
+    const addConsonantBtn = within(consonantGroup).getAllByRole("button", { name: /^add letter/i })[0];
+    fireEvent.click(addConsonantBtn);
+
+    const vowelGroup = screen.getByRole("group", { name: /vowel signs/i });
+    const addVowelBtn = within(vowelGroup).getAllByRole("button", { name: /^attach vowel/i })[0];
+    fireEvent.click(addVowelBtn);
+
+    // Either live breakdown is visible or a 2-atom word was immediately auto-claimed!
+    const hasBreakdown = screen.queryByLabelText(/traced letters and vowels/i);
+    const hasClaimed = screen.queryByText(/traced & built|bonus word traced|detected conjunct/i);
+    expect(hasBreakdown || hasClaimed).toBeTruthy();
   });
 });
 

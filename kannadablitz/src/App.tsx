@@ -13,6 +13,7 @@ import { SessionScreen } from "./screens/Session";
 import { PracticeHub, FlashcardDeck, RevisionCentre } from "./screens/Practice";
 import { FastMatch } from "./screens/FastMatch";
 import { WordForge } from "./screens/WordForge";
+import { TraceForge } from "./screens/TraceForge";
 import { MascotHub } from "./screens/MascotHub";
 import { Discover, DailyWordScreen, HeritageStoryScreen } from "./screens/Discover";
 import { Passport, Achievements, Certificate } from "./screens/Passport";
@@ -40,6 +41,7 @@ function Screen({ route }: { route: Route }) {
     case "flashcards": return <FlashcardDeck />;
     case "fastmatch": return <FastMatch />;
     case "wordforge": return <WordForge />;
+    case "traceforge": return <TraceForge />;
     case "revision": return <RevisionCentre />;
     case "mascot": return <MascotHub />;
     case "discover": return <Discover />;
@@ -66,6 +68,7 @@ function screenName(route: Route): string {
     case "flashcards": return "FlashcardDeck";
     case "fastmatch": return "FastMatch";
     case "wordforge": return "WordForge";
+    case "traceforge": return "TraceForge";
     case "revision": return "RevisionCentre";
     case "mascot": return "MascotHub";
     case "discover": return "Discover";

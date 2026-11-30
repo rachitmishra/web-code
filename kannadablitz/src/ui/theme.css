@@ -1658,6 +1658,94 @@ html.debug-ui :has(> .debug-tag.screen) {
   .forge-tile-glyph { font-size: 22px; }
 }
 
+/* ───────────────── Trace Forge (Trace & Detect Words) ───────────────── */
+.trace-forge-studio {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.trace-forge-pad-col {
+  display: grid; gap: 10px;
+}
+.trace-forge-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 42%, #FFFDF9 0%, var(--paper-2) 100%);
+  border: 2px solid var(--line-strong);
+  box-shadow: inset 0 2px 12px rgba(30, 23, 22, 0.05);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.trace-forge-board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.trace-forge-board canvas:last-child { cursor: crosshair; }
+.trace-forge-detected {
+  display: grid; gap: 6px; padding: 10px 12px;
+  border-radius: 14px; background: var(--paper-2); border: 1.5px solid var(--line);
+}
+.trace-forge-palette {
+  display: flex; flex-direction: column; gap: 14px; height: 100%;
+}
+.trace-forge-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.trace-chip-pair {
+  display: inline-flex; align-items: stretch;
+  border-radius: 14px; overflow: hidden;
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--line-strong);
+  transition: transform 0.14s var(--spring), border-color 0.14s;
+}
+.trace-chip-pair.consonant { border-color: rgba(29, 111, 128, 0.36); }
+.trace-chip-pair.vowel {
+  background: linear-gradient(180deg, #FFFDF5 0%, var(--saffron-soft) 100%);
+  border-color: rgba(184, 134, 11, 0.45);
+}
+.trace-chip-pair.active {
+  border-color: var(--terracotta);
+  box-shadow: 0 3px 10px rgba(200, 16, 46, 0.22);
+  transform: translateY(-1px);
+}
+.trace-chip-main {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 6px 10px; border: none; background: transparent; cursor: pointer;
+  color: var(--ink); min-width: 48px;
+}
+.trace-chip-glyph { font-family: var(--native-font); font-size: 21px; font-weight: 700; line-height: 1.1; }
+.trace-chip-roman { font-family: var(--font-ui); font-size: 10px; font-weight: 700; color: var(--ink-soft); }
+.trace-chip-add {
+  border: none; border-left: 1px solid var(--line);
+  background: rgba(30, 23, 22, 0.04); color: var(--ink-2);
+  padding: 0 9px; font-weight: 800; font-size: 15px; cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.trace-chip-add:hover { background: var(--terracotta); color: #FFFFFF; }
+.trace-vowel-box {
+  padding: 10px 12px; border-radius: 16px;
+  background: var(--paper-2); border: 1.5px dashed var(--line-strong);
+  transition: border-color 0.16s, background 0.16s;
+}
+.trace-vowel-box.ready {
+  background: var(--saffron-soft);
+  border-style: solid;
+  border-color: var(--saffron);
+}
+@media (max-width: 680px) {
+  .trace-forge-studio { grid-template-columns: 1fr; }
+  .trace-forge-board { max-width: 280px; margin: 0 auto; }
+}
+
 /* ───────────────── 3D Playable Mascot & Scenario Chat Tab ───────────────── */
 .mascot-hub { max-width: 720px; width: 100%; margin: 0 auto; }
 .mascot-stage-card { padding: 16px 18px; }

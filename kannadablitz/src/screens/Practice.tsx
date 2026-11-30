@@ -28,6 +28,7 @@ export function PracticeHub() {
 
   const tiles = [
     { title: "Letter & Vowel Swipe", body: `Swipe across ${pack.config.name} letters & vowels to fuse syllables and detect words live.`, icon: "spark", tone: "terracotta", go: () => go({ name: "wordforge" }) },
+    { title: "Trace & Detect Words", body: `Trace ${pack.config.name} consonants, attach vowels on canvas, and detect words as you write.`, icon: "pen", tone: "leaf", go: () => go({ name: "traceforge" }) },
     { title: "Fast Match", body: `30 or 60 seconds of rapid matching. Best: ${Math.max(progress.stats.fastMatchBest30, progress.stats.fastMatchBest60)}`, icon: "bolt", tone: "saffron", go: () => go({ name: "fastmatch" }) },
     { title: "Swipe Word Builder", body: `Swipe across ${pack.config.name} syllables to spell target words.`, icon: "hand", tone: "sky", go: () => go({ name: "session", id: "word-swipe" }) },
     { title: "Syllable Tracing", body: `Trace consonant + vowel combinations step by step.`, icon: "pen", tone: "leaf", go: () => go({ name: "session", id: "combo-trace" }) },

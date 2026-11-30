@@ -15,6 +15,7 @@ import { dayKey } from "./date";
 import { isSafeImageSrc } from "./illustration";
 import { generateSyncTag, normalizeSyncTag } from "./sync";
 import { buildForgeBoard, classifyToken, composeSwipe, decomposeWord, detectIntendedWords, indexVocabForForge } from "./wordForge";
+import { scoreMaskOverlap } from "./glyphMatch";
 
 const cur = buildCurriculum(KANNADA_PACK);
 const ix = indexPack(KANNADA_PACK);
@@ -320,5 +321,18 @@ describe("word forge (letter & vowel swipe detector)", () => {
       expect(board.tiles.some((t) => t.kind === "vowel")).toBe(true);
       expect(board.targets.length).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it("scores binary glyph masks accurately for trace recognition", () => {
+    const a = new Uint8Array(64 * 64);
+    const b = new Uint8Array(64 * 64);
+    const far = new Uint8Array(64 * 64);
+    for (let x = 20; x < 40; x++) {
+      a[30 * 64 + x] = 1;
+      b[31 * 64 + x] = 1; // shifted 1px — high overlap
+      far[5 * 64 + x] = 1; // far away — zero overlap
+    }
+    expect(scoreMaskOverlap(a, b, 2)).toBeGreaterThan(0.9);
+    expect(scoreMaskOverlap(a, far, 2)).toBe(0);
   });
 });
