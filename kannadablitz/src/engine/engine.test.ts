@@ -14,6 +14,7 @@ import { review, mastery } from "./srs";
 import { dayKey } from "./date";
 import { isSafeImageSrc } from "./illustration";
 import { generateSyncTag, normalizeSyncTag } from "./sync";
+import { buildForgeBoard, classifyToken, composeSwipe, decomposeWord, detectIntendedWords, indexVocabForForge } from "./wordForge";
 
 const cur = buildCurriculum(KANNADA_PACK);
 const ix = indexPack(KANNADA_PACK);
@@ -241,5 +242,83 @@ describe("srs + safety", () => {
     expect(normalizeSyncTag("asha-4829")).toEqual({ tag: "asha#4829", docId: "asha-4829" });
     expect(normalizeSyncTag("badkey")).toBeNull();
     expect(normalizeSyncTag("asha#12")).toBeNull();
+  });
+});
+
+describe("word forge (letter & vowel swipe detector)", () => {
+  it("classifies consonants and vowels across Kannada, Tamil, and Hindi", () => {
+    expect(classifyToken("ನ")).toBe("consonant");
+    expect(classifyToken("ಈ")).toBe("vowel");
+    expect(classifyToken("ம")).toBe("consonant");
+    expect(classifyToken("ஆ")).toBe("vowel");
+    expect(classifyToken("प")).toBe("consonant");
+    expect(classifyToken("आ")).toBe("vowel");
+  });
+
+  it("decomposes and re-composes consonant + vowel syllables into exact words", () => {
+    const atoms = decomposeWord("ನೀರು");
+    expect(atoms.map((a) => [a.text, a.kind])).toEqual([
+      ["ನ", "consonant"],
+      ["ಈ", "vowel"],
+      ["ರ", "consonant"],
+      ["ಉ", "vowel"],
+    ]);
+
+    const composed = composeSwipe(atoms);
+    expect(composed.text).toBe("ನೀರು");
+    expect(composed.consonantCount).toBe(2);
+    expect(composed.vowelCount).toBe(2);
+    expect(composed.segments).toHaveLength(2);
+    expect(composed.segments[0].fused).toBe(true);
+    expect(composed.segments[0].result).toBe("ನೀ");
+    expect(composed.segments[1].result).toBe("ರು");
+  });
+
+  it("detects exact words, prefixes, conjuncts, and vowel-length near-misses", () => {
+    const indexed = indexVocabForForge(KANNADA_PACK.vocab);
+
+    // Exact match: ನೀರು (water)
+    const exact = detectIntendedWords(composeSwipe(decomposeWord("ನೀರು")), indexed);
+    expect(exact.exact?.script).toBe("ನೀರು");
+
+    // Prefix match: swiping ನೀ predicts ನೀರು / ನೀನು etc.
+    const partial = detectIntendedWords(
+      composeSwipe([{ text: "ನ", kind: "consonant" }, { text: "ಈ", kind: "vowel" }]),
+      indexed,
+    );
+    expect(partial.suggestions.some((s) => s.kind === "prefix" && s.vocab.script.startsWith("ನೀ"))).toBe(true);
+
+    // Vowel-length near-miss: ನಿರು (short ಇ) suggests ನೀರು (long ಈ) with a vowel hint
+    const nearVowel = detectIntendedWords(
+      composeSwipe([
+        { text: "ನ", kind: "consonant" },
+        { text: "ಇ", kind: "vowel" },
+        { text: "ರ", kind: "consonant" },
+        { text: "ಉ", kind: "vowel" },
+      ]),
+      indexed,
+    );
+    expect(nearVowel.suggestions.some((s) => s.vocab.script === "ನೀರು" && s.kind === "vowel_hint")).toBe(true);
+
+    // Conjunct detection: ಅ + ಮ + ಮ detects ಅಮ್ಮ
+    const conj = detectIntendedWords(
+      composeSwipe([
+        { text: "ಅ", kind: "vowel" },
+        { text: "ಮ", kind: "consonant" },
+        { text: "ಮ", kind: "consonant" },
+      ]),
+      indexed,
+    );
+    expect(conj.conjunct?.script).toBe("ಅಮ್ಮ");
+  });
+
+  it("generates playable 12-tile letter & vowel boards with buildable targets", () => {
+    for (const pack of [KANNADA_PACK, TAMIL_PACK, HINDI_PACK]) {
+      const board = buildForgeBoard(pack, pack.vocab, seeded(42), 12);
+      expect(board.tiles.length).toBeGreaterThanOrEqual(8);
+      expect(board.tiles.some((t) => t.kind === "consonant")).toBe(true);
+      expect(board.tiles.some((t) => t.kind === "vowel")).toBe(true);
+      expect(board.targets.length).toBeGreaterThanOrEqual(2);
+    }
   });
 });

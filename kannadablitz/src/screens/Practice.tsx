@@ -27,8 +27,9 @@ export function PracticeHub() {
   const letter = filteredLetters.find((l) => l.id === letterId) ?? filteredLetters[0] ?? pack.letters[0];
 
   const tiles = [
+    { title: "Letter & Vowel Swipe", body: `Swipe across ${pack.config.name} letters & vowels to fuse syllables and detect words live.`, icon: "spark", tone: "terracotta", go: () => go({ name: "wordforge" }) },
     { title: "Fast Match", body: `30 or 60 seconds of rapid matching. Best: ${Math.max(progress.stats.fastMatchBest30, progress.stats.fastMatchBest60)}`, icon: "bolt", tone: "saffron", go: () => go({ name: "fastmatch" }) },
-    { title: "Swipe Word Builder", body: `Swipe across ${pack.config.name} letters to build and spell words.`, icon: "hand", tone: "terracotta", go: () => go({ name: "session", id: "word-swipe" }) },
+    { title: "Swipe Word Builder", body: `Swipe across ${pack.config.name} syllables to spell target words.`, icon: "hand", tone: "sky", go: () => go({ name: "session", id: "word-swipe" }) },
     { title: "Syllable Tracing", body: `Trace consonant + vowel combinations step by step.`, icon: "pen", tone: "leaf", go: () => go({ name: "session", id: "combo-trace" }) },
     { title: "Word Translation", body: `Pick the right translation for each ${pack.config.name} word from four options.`, icon: "target", tone: "sky", go: () => go({ name: "session", id: "word-quiz" }) },
     { title: "Flashcards", body: "Swipe through cards. Mark what you know, keep what you don't.", icon: "cards", tone: "gold", go: () => go({ name: "flashcards" }) },

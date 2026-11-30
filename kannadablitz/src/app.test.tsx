@@ -55,6 +55,7 @@ describe("app shell", () => {
     ["#/practice", /sharpen what you know/i],
     ["#/practice/flashcards", /word deck/i],
     ["#/practice/fast", /fast match/i],
+    ["#/practice/forge", /letter & vowel swipe/i],
     ["#/practice/revision", /keep words from fading/i],
     ["#/discover", /phrasebook/i],
     ["#/discover/daily", /your collection/i],
@@ -234,6 +235,19 @@ describe("exercise renderers", () => {
     const btn = within(group).getAllByRole("button").find((b) => b.textContent?.includes(target))!;
     fireEvent.click(btn);
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ correct: true, given: target }));
+  });
+
+  it("word forge practice game: combines letters & vowels and detects a target word", async () => {
+    await onboard();
+    await nav("#/practice/forge");
+    expect(await screen.findByRole("heading", { name: /letter & vowel swipe/i })).toBeInTheDocument();
+
+    // Use Hint repeatedly to build the first target word step-by-step and verify live detection
+    const hintBtn = screen.getByRole("button", { name: /hint/i });
+    fireEvent.click(hintBtn);
+    fireEvent.click(hintBtn);
+    // Live detector should show detected letter/vowel counts & word suggestions
+    expect(screen.getByLabelText(/detected letters and vowels/i)).toBeInTheDocument();
   });
 });
 

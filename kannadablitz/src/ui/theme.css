@@ -1511,6 +1511,153 @@ html.debug-ui :has(> .debug-tag.screen) {
   font-size: 11px; font-weight: 800; display: grid; place-items: center;
 }
 
+/* ───────────────── Word Forge (Letter & Vowel Swipe) ───────────────── */
+.forge-wrap { max-width: 760px; width: 100%; margin: 0 auto; }
+.forge-detector {
+  display: grid; gap: 10px; padding: 16px 18px;
+  border: 2px solid var(--line-strong);
+  transition: border-color 0.16s, background 0.16s;
+}
+.forge-detector.matched {
+  border-color: var(--leaf);
+  background: var(--leaf-soft);
+}
+.forge-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em;
+}
+.forge-badge.letter { background: var(--sky-soft); color: var(--sky); }
+.forge-badge.vowel { background: var(--saffron-soft); color: var(--gold); }
+.forge-breakdown {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.forge-seg {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 12px;
+  background: var(--paper-2); border: 1.5px solid var(--line);
+  font-size: 13px;
+}
+.forge-seg strong { font-family: var(--native-font); font-size: 17px; line-height: 1.1; }
+.forge-seg small { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+.forge-seg.fused { background: var(--terracotta-soft); border-color: rgba(200, 16, 46, 0.25); }
+.forge-seg.vowel { background: var(--saffron-soft); border-color: rgba(184, 134, 11, 0.28); }
+.forge-seg-parts { font-family: var(--native-font); font-size: 13.5px; color: var(--ink-2); }
+.forge-seg-arrow { font-weight: 800; color: var(--terracotta); font-size: 12px; }
+
+.forge-predict { display: grid; gap: 6px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.forge-predict-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+.forge-guess {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 12px; border-radius: 14px; cursor: pointer;
+  background: var(--card); border: 1.5px solid var(--line-strong);
+  color: var(--ink); font-family: var(--font-ui); font-size: 13px; font-weight: 700;
+  transition: transform 0.14s var(--spring), border-color 0.14s, background 0.14s;
+}
+.forge-guess:hover { transform: translateY(-1px); border-color: var(--terracotta); }
+.forge-guess.exact, .forge-guess.conjunct { background: var(--leaf); border-color: var(--leaf); color: #FFFFFF; }
+.forge-guess.exact .forge-guess-meaning, .forge-guess.conjunct .forge-guess-meaning { color: rgba(255, 255, 255, 0.9); }
+.forge-guess.vowel_hint { background: var(--saffron-soft); border-color: var(--saffron); }
+.forge-guess-script { font-family: var(--native-font); font-size: 17px; font-weight: 800; line-height: 1.1; }
+.forge-guess-meaning { color: var(--ink-soft); font-weight: 600; }
+.forge-guess-hint {
+  font-size: 11px; font-weight: 800; color: var(--gold);
+  background: rgba(255, 255, 255, 0.72); padding: 2px 7px; border-radius: 999px;
+}
+
+.forge-feedback {
+  padding: 10px 14px; border-radius: 14px; display: flex; align-items: center;
+  border: 1.5px solid var(--line); background: var(--paper-2);
+}
+.forge-feedback.ok { background: var(--leaf-soft); border-color: var(--leaf); color: var(--ink); }
+.forge-feedback.hint { background: var(--saffron-soft); border-color: var(--saffron); color: var(--ink); }
+.forge-feedback.miss { background: var(--danger-soft); border-color: var(--danger); color: var(--ink); }
+
+.forge-legend { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); }
+.forge-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.forge-legend .dot.letter { background: var(--sky); }
+.forge-legend .dot.vowel { background: var(--saffron); }
+
+.forge-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.forge-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2;
+}
+.forge-trail {
+  fill: none; stroke: var(--terracotta); stroke-width: 6;
+  stroke-linecap: round; stroke-linejoin: round; opacity: 0.65;
+}
+.forge-tile {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 76px; padding: 8px 6px; border-radius: 18px;
+  background: var(--card); border: 2px solid var(--line-strong); color: var(--ink);
+  box-shadow: 0 3px 0 var(--line-strong);
+  cursor: pointer; touch-action: none;
+  transition: transform 0.14s var(--spring), background 0.14s, border-color 0.14s, color 0.14s;
+}
+.forge-tile.consonant { border-color: rgba(29, 111, 128, 0.34); }
+.forge-tile.vowel {
+  background: linear-gradient(180deg, #FFFDF5 0%, var(--saffron-soft) 100%);
+  border-color: rgba(184, 134, 11, 0.45);
+  box-shadow: 0 3px 0 rgba(184, 134, 11, 0.28);
+}
+.forge-tile-kind {
+  font-family: var(--font-ui); font-size: 9.5px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft);
+}
+.forge-tile.vowel .forge-tile-kind { color: var(--gold); }
+.forge-tile.consonant .forge-tile-kind { color: var(--sky); }
+.forge-tile-glyph {
+  font-family: var(--native-font); font-size: 26px; font-weight: 700; line-height: 1.1;
+}
+.forge-tile-roman {
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700; color: var(--ink-soft); line-height: 1;
+}
+.forge-tile.active {
+  background: var(--terracotta); border-color: var(--terracotta); color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 5px 14px rgba(200, 16, 46, 0.3);
+}
+.forge-tile.active .forge-tile-kind,
+.forge-tile.active .forge-tile-roman { color: rgba(255, 255, 255, 0.88); }
+.forge-tile-order {
+  position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink); color: #FFFFFF; font-family: var(--font-ui); font-style: normal;
+  font-size: 11px; font-weight: 800; display: grid; place-items: center;
+}
+
+.forge-targets {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px;
+}
+.forge-target {
+  padding: 12px 14px; border-radius: 16px;
+  background: var(--paper-2); border: 1.5px solid var(--line);
+}
+.forge-target.found {
+  background: var(--leaf-soft); border-color: var(--leaf);
+}
+.forge-pill-mini {
+  font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-soft);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .forge-grid { gap: 8px; padding: 10px; }
+  .forge-tile { min-height: 68px; border-radius: 14px; }
+  .forge-tile-glyph { font-size: 22px; }
+}
+
 /* ───────────────── 3D Playable Mascot & Scenario Chat Tab ───────────────── */
 .mascot-hub { max-width: 720px; width: 100%; margin: 0 auto; }
 .mascot-stage-card { padding: 16px 18px; }
